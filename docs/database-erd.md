@@ -1,0 +1,73 @@
+# Ganachly OS — Database ERD (Planned Schema)
+
+All business tables carry `id UUID PRIMARY KEY`, `business_id UUID NOT NULL`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`, and `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`. Outlet/warehouse/event-scoped tables also carry `location_id UUID`.
+
+Schema migrations will be created and verified phase by phase starting in **Phase 2**.
+
+```mermaid
+erDiagram
+    businesses ||--o{ locations : has
+    businesses ||--o{ profiles : employs
+    businesses ||--o{ roles : defines
+    roles ||--o{ role_permissions : grants
+    permissions ||--o{ role_permissions : maps
+    profiles ||--o{ user_roles : holds
+
+    product_categories ||--o{ products : groups
+    products ||--o{ product_variants : has
+    products ||--o{ product_price_history : tracks
+    products ||--o{ recipes : uses
+
+    customers ||--o{ orders : places
+    orders ||--o{ order_items : contains
+    orders ||--o{ order_status_history : logs
+    orders ||--o{ invoices : generates
+    invoices ||--o{ invoice_items : details
+    payments ||--o{ payment_allocations : settles
+    orders ||--o{ payment_allocations : paid_by
+    pos_shifts ||--o{ payments : collects
+
+    inventory_categories ||--o{ inventory_items : groups
+    inventory_items ||--o{ inventory_batches : stocked_in
+    inventory_batches ||--o{ stock_movements : audited_by
+    inventory_items ||--o{ stock_reservations : reserved_by
+
+    recipes ||--o{ recipe_versions : versioned_as
+    recipe_versions ||--o{ recipe_ingredients : requires
+    inventory_items ||--o{ recipe_ingredients : supplies
+    production_plans ||--o{ production_batches : schedules
+    recipe_versions ||--o{ production_batches : produces
+    production_batches ||--o{ production_consumption : consumes
+    production_batches ||--o{ production_output : yields
+
+    suppliers ||--o{ purchase_orders : receives
+    purchase_orders ||--o{ purchase_order_items : lists
+    purchase_orders ||--o{ goods_receipts : fulfilled_by
+    goods_receipts ||--o{ goods_receipt_items : records
+    suppliers ||--o{ supplier_invoices : bills
+    supplier_invoices ||--o{ supplier_payments : settled_by
+
+    accounts ||--o{ journal_entry_lines : debits_credits
+    journal_entries ||--o{ journal_entry_lines : balances
+    tax_rates ||--o{ tax_transactions : computes
+    journal_entries ||--o{ tax_transactions : links
+    expense_categories ||--o{ expenses : classifies
+    bank_accounts ||--o{ bank_transactions : records
+
+    events ||--o{ event_stock_transfers : receives
+    events ||--o{ event_sales : records
+    events ||--o{ event_expenses : incurs
+    events ||--o{ event_settlements : settles
+
+    employees ||--o{ attendance : logs
+    employees ||--o{ salary_records : paid_via
+    assets ||--o{ asset_maintenance : serviced_by
+    campaigns ||--o{ coupons : issues
+```
+
+## Planned Numeric & Temporal Standards
+- Currency values: `NUMERIC(14,2)` (INR)
+- Inventory quantities & conversion ratios: `NUMERIC(14,4)`
+- Tax rates: `NUMERIC(5,2)` (effective-dated)
+- Timestamps: `TIMESTAMPTZ` stored in UTC, formatted in `Asia/Kolkata`
+- Financial year: `1 April – 31 March`

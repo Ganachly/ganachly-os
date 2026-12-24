@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fff4e3;
+  --color-cream-soft: #fff9f0;
+  --color-ivory: #fffdf9;
+  --color-chocolate: #4a281c;
+  --color-chocolate-dark: #361c13;
+  --color-cocoa-muted: #6e4e42;
+  --color-caramel: #c58b55;
+  --color-caramel-dark: #a66f3d;
+  --color-sand: #eadcc9;
+  --color-sand-soft: #f5ebdd;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+:root {
+  --background: #fffdf9;
+  --foreground: #4a281c;
+  --card: #ffffff;
+  --card-foreground: #4a281c;
+  --popover: #ffffff;
+  --popover-foreground: #4a281c;
+  --primary: #4a281c;
+  --primary-foreground: #fff4e3;
+  --secondary: #fff4e3;
+  --secondary-foreground: #4a281c;
+  --muted: #f5ebdd;
+  --muted-foreground: #6e4e42;
+  --accent: #f3e2cc;
+  --accent-foreground: #4a281c;
+  --destructive: #a63228;
+  --destructive-foreground: #ffffff;
+  --border: #eadcc9;
+  --input: #e2d1ba;
+  --ring: #c58b55;
+  --radius: 0.625rem;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar aligned with bakery palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff9f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #dbc6ad;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c58b55;
+}
