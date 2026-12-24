@@ -18,7 +18,14 @@ Schema migrations are applied phase by phase. **Phase 2 (13 tables) is applied &
 - `public.feature_flags` (18 module flags)
 - `public.idempotency_keys`
 - `public.audit_logs` (append-only immutable via trigger)
-- Private helpers (`private` schema, `SECURITY DEFINER`, `SET search_path = ''`): `current_business_id()`, `is_active_user()`, `is_owner()`, `has_permission(text)`, `guard_profile_update()`, `handle_new_auth_user()`
+- Private helpers (`private` schema, `SECURITY DEFINER`, `SET search_path = ''`): `current_business_id()`, `is_active_user()`, `is_owner()`, `has_permission(text)`, `guard_profile_update()`, `handle_new_auth_user()`, `prevent_append_only_mutation()`, `next_doc_number(uuid, text, text)`
+
+## Applied & RLS-Verified Tables (Phase 3 — Core Business)
+- `public.document_sequences` (FY-scoped atomic counters)
+- Products: `product_categories` (9 starter bakery categories seeded), `products`, `product_variants`, `product_price_history` (immutable), `product_addons`, `product_bundle_items`
+- Customers: `customers`, `customer_addresses`, `customer_notes`, `customer_feedback`, `loyalty_transactions` (immutable)
+- Orders & POS: `pos_shifts`, `orders` (generated `balance_due`), `order_items` (frozen snapshots), `order_status_history` (immutable), `invoices`, `invoice_items`, `payments`, `payment_allocations`, `refunds`
+- Atomic `SECURITY INVOKER` RPCs: `rpc_create_order`, `rpc_record_order_payment`, `rpc_generate_order_invoice`, `rpc_complete_pos_sale`, `rpc_update_order_status`, `rpc_process_order_refund`, `rpc_adjust_loyalty_points`
 
 ```mermaid
 erDiagram

@@ -1,8 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { UnauthorizedError } from "@/lib/errors";
 
+vi.mock("server-only", () => ({}));
 vi.mock("@/lib/auth/session", () => ({
   requireApiAuth: vi.fn(),
+}));
+vi.mock("@/lib/supabase/server", () => ({
+  createServerSupabaseClient: vi.fn(),
 }));
 
 import { requireApiAuth } from "@/lib/auth/session";

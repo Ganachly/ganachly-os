@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { NAV_ITEMS, searchNavigation } from "@/config/navigation";
+import { NAV_ITEMS, searchNavigation, type SearchEntry } from "@/config/navigation";
 import { requireApiAuth } from "@/lib/auth/session";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { toSafeClientError, AppError } from "@/lib/errors";
 
 const querySchema = z.object({
@@ -40,15 +41,107 @@ export async function GET(request: Request) {
       ).map((item) => item.title)
     );
 
-    const results = searchNavigation(parsed.data.q, 40)
+    const navResults = searchNavigation(parsed.data.q, 40)
       .filter((entry) => allowedTitles.has(entry.module))
-      .slice(0, 15);
+      .slice(0, 10);
+
+    const q = parsed.data.q.trim();
+    const recordResults: SearchEntry[] = [];
+
+    const canSearchRecords =
+      ctx.permissions.includes("products.view") ||
+      ctx.permissions.includes("customers.view") ||
+      ctx.permissions.includes("orders.view") ||
+      ctx.permissions.includes("pos.view");
+
+    if (q.length >= 2 && canSearchRecords) {
+      try {
+        const supabase = await createServerSupabaseClient();
+        const queries: Promise<void>[] = [];
+
+        if (ctx.permissions.includes("products.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("products")
+                .select("id, name, sku")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,sku.ilike.%${q}%`)
+                .limit(4)
+            ).then(({ data }) => {
+              for (const p of data ?? []) {
+                recordResults.push({
+                  id: `product:${p.id}`,
+                  title: p.name,
+                  description: `Product · SKU ${p.sku}`,
+                  href: `/products/${p.id}`,
+                  module: "Products",
+                  phase: 3,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("customers.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("customers")
+                .select("id, full_name, phone, customer_code")
+                .eq("business_id", ctx.businessId)
+                .or(`full_name.ilike.%${q}%,phone.ilike.%${q}%,customer_code.ilike.%${q}%`)
+                .limit(4)
+            ).then(({ data }) => {
+              for (const c of data ?? []) {
+                recordResults.push({
+                  id: `customer:${c.id}`,
+                  title: c.full_name,
+                  description: `Customer · ${c.phone ?? c.customer_code}`,
+                  href: `/customers/${c.id}`,
+                  module: "Customers",
+                  phase: 3,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("orders.view") || ctx.permissions.includes("pos.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("orders")
+                .select("id, order_number, customer_name_snapshot, order_status")
+                .eq("business_id", ctx.businessId)
+                .or(`order_number.ilike.%${q}%,customer_name_snapshot.ilike.%${q}%`)
+                .limit(4)
+            ).then(({ data }) => {
+              for (const o of data ?? []) {
+                recordResults.push({
+                  id: `order:${o.id}`,
+                  title: o.order_number,
+                  description: `Order · ${o.customer_name_snapshot} (${o.order_status})`,
+                  href: `/orders/${o.id}`,
+                  module: "Orders",
+                  phase: 3,
+                });
+              }
+            })
+          );
+        }
+
+        await Promise.all(queries);
+      } catch {
+        // Degrade gracefully to navigation-only search if DB search is temporarily unavailable.
+      }
+    }
 
     return NextResponse.json(
       {
         query: parsed.data.q,
-        results,
-        scope: "navigation",
+        results: [...recordResults, ...navResults].slice(0, 15),
+        scope: q.length >= 2 ? "navigation+records" : "navigation",
         requestId,
       },
       {

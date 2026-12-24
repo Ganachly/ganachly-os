@@ -1,22 +1,48 @@
-import { ModuleWorkspaceScaffold } from "@/components/shared/ModuleWorkspaceScaffold";
-import { moduleContract } from "@/modules/orders";
+import { notFound } from "next/navigation";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { AccessDeniedCard } from "@/components/shared/AccessDeniedCard";
+import { NAV_ITEMS } from "@/config/navigation";
+import { requirePageAuth, userHasPermission } from "@/lib/auth/session";
+import { getOrderDetail, OrderDetailClient } from "@/modules/orders";
 
-export default async function OrdersIdPage({
+export const dynamic = "force-dynamic";
+
+export default async function OrderDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const ctx = await requirePageAuth();
+  if (
+    !userHasPermission(ctx, "orders.view") &&
+    !userHasPermission(ctx, "pos.view")
+  ) {
+    return <AccessDeniedCard permission="orders.view" />;
+  }
+
   const { id } = await params;
+  const detail = await getOrderDetail(ctx.businessId, id);
+  if (!detail) notFound();
+
+  const tabs = NAV_ITEMS.find((i) => i.id === "orders")?.children ?? [];
 
   return (
-    <ModuleWorkspaceScaffold
-      moduleId={moduleContract.id}
-      pageTitle="Order Details"
-      pageDescription="View line items, payment status, timeline, and printable invoice."
-      activeHref="/orders"
-      recordId={id}
-      plannedCapabilities={moduleContract.capabilities}
-      dataRules={moduleContract.dataRules}
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title={detail.order.orderNumber}
+        description={`${detail.order.customerName} · ${detail.order.channel.replace("_", " ")} · ${detail.order.fulfillmentType}`}
+        badge={detail.order.orderStatus.replace(/_/g, " ")}
+        tabs={tabs}
+        activeHref="/orders"
+      />
+      <OrderDetailClient
+        detail={detail}
+        canEdit={userHasPermission(ctx, "orders.edit")}
+        canRefund={
+          userHasPermission(ctx, "orders.refund") ||
+          userHasPermission(ctx, "pos.refund")
+        }
+      />
+    </div>
   );
 }

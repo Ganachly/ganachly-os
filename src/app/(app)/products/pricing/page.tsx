@@ -1,15 +1,30 @@
-import { ModuleWorkspaceScaffold } from "@/components/shared/ModuleWorkspaceScaffold";
-import { moduleContract } from "@/modules/products";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { AccessDeniedCard } from "@/components/shared/AccessDeniedCard";
+import { NAV_ITEMS } from "@/config/navigation";
+import { requirePageAuth, userHasPermission } from "@/lib/auth/session";
+import { listProducts, PricingTable } from "@/modules/products";
 
-export default function ProductsPricingPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProductsPricingPage() {
+  const ctx = await requirePageAuth();
+  if (!userHasPermission(ctx, "products.view")) {
+    return <AccessDeniedCard permission="products.view" />;
+  }
+
+  const products = await listProducts(ctx.businessId);
+  const tabs = NAV_ITEMS.find((i) => i.id === "products")?.children ?? [];
+
   return (
-    <ModuleWorkspaceScaffold
-      moduleId={moduleContract.id}
-      pageTitle="Product Pricing"
-      pageDescription="Maintain historical selling prices, tax rates, and bundle offers."
-      activeHref="/products/pricing"
-      plannedCapabilities={moduleContract.capabilities}
-      dataRules={moduleContract.dataRules}
-    />
+    <div className="space-y-6">
+      <PageHeader
+        title="Product Pricing & GST"
+        description="Inspect taxable value, CGST/SGST splits, and gross profit across all configured products."
+        badge="Decimal-safe INR"
+        tabs={tabs}
+        activeHref="/products/pricing"
+      />
+      <PricingTable products={products} />
+    </div>
   );
 }

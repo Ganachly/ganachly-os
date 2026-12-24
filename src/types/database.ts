@@ -236,6 +236,307 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_addresses: {
+        Row: {
+          address_line1: string
+          address_line2: string
+          business_id: string
+          city: string
+          created_at: string
+          customer_id: string
+          id: string
+          is_default: boolean
+          label: string
+          pincode: string
+          state: string
+          state_code: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address_line1: string
+          address_line2?: string
+          business_id: string
+          city?: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          pincode?: string
+          state?: string
+          state_code?: string
+          updated_at?: string
+        }
+        Update: {
+          address_line1?: string
+          address_line2?: string
+          business_id?: string
+          city?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          is_default?: boolean
+          label?: string
+          pincode?: string
+          state?: string
+          state_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_addresses_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_addresses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_feedback: {
+        Row: {
+          business_id: string
+          channel: string
+          comment: string
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          id: string
+          order_id: string | null
+          rating: number
+          resolved: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          channel?: string
+          comment?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          id?: string
+          order_id?: string | null
+          rating: number
+          resolved?: boolean
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          channel?: string
+          comment?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          id?: string
+          order_id?: string | null
+          rating?: number
+          resolved?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_feedback_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_feedback_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_feedback_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_feedback_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_notes: {
+        Row: {
+          business_id: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          note: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_notes_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_notes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_notes_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customers: {
+        Row: {
+          anniversary: string | null
+          birthday: string | null
+          business_id: string
+          consent_recorded_at: string | null
+          created_at: string
+          created_by: string | null
+          customer_code: string
+          dietary_notes: string
+          email: string | null
+          full_name: string
+          gstin: string | null
+          id: string
+          is_active: boolean
+          loyalty_points: number
+          marketing_consent: boolean
+          phone: string | null
+          preferences: string
+          source: string
+          state_code: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          anniversary?: string | null
+          birthday?: string | null
+          business_id: string
+          consent_recorded_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_code: string
+          dietary_notes?: string
+          email?: string | null
+          full_name: string
+          gstin?: string | null
+          id?: string
+          is_active?: boolean
+          loyalty_points?: number
+          marketing_consent?: boolean
+          phone?: string | null
+          preferences?: string
+          source?: string
+          state_code?: string
+          updated_at?: string
+        }
+        Update: {
+          anniversary?: string | null
+          birthday?: string | null
+          business_id?: string
+          consent_recorded_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_code?: string
+          dietary_notes?: string
+          email?: string | null
+          full_name?: string
+          gstin?: string | null
+          id?: string
+          is_active?: boolean
+          loyalty_points?: number
+          marketing_consent?: boolean
+          phone?: string | null
+          preferences?: string
+          source?: string
+          state_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customers_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customers_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      document_sequences: {
+        Row: {
+          business_id: string
+          last_value: number
+          seq_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          last_value?: number
+          seq_key: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          last_value?: number
+          seq_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_sequences_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feature_flags: {
         Row: {
           business_id: string
@@ -425,6 +726,189 @@ export type Database = {
           },
         ]
       }
+      invoice_items: {
+        Row: {
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          description: string
+          gst_rate_percent: number
+          hsn_sac_code: string
+          id: string
+          igst_amount: number
+          invoice_id: string
+          line_total: number
+          order_item_id: string | null
+          quantity: number
+          sgst_amount: number
+          taxable_amount: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          description: string
+          gst_rate_percent?: number
+          hsn_sac_code?: string
+          id?: string
+          igst_amount?: number
+          invoice_id: string
+          line_total?: number
+          order_item_id?: string | null
+          quantity: number
+          sgst_amount?: number
+          taxable_amount?: number
+          unit_price: number
+        }
+        Update: {
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          description?: string
+          gst_rate_percent?: number
+          hsn_sac_code?: string
+          id?: string
+          igst_amount?: number
+          invoice_id?: string
+          line_total?: number
+          order_item_id?: string | null
+          quantity?: number
+          sgst_amount?: number
+          taxable_amount?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoice_items_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          customer_snapshot: NonNullable<Json>
+          id: string
+          igst_amount: number
+          invoice_date: string
+          invoice_number: string
+          invoice_type: string
+          location_id: string
+          order_id: string
+          place_of_supply_state_code: string
+          sgst_amount: number
+          status: string
+          taxable_amount: number
+          total_amount: number
+          total_tax: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          customer_snapshot?: NonNullable<Json>
+          id?: string
+          igst_amount?: number
+          invoice_date?: string
+          invoice_number: string
+          invoice_type?: string
+          location_id: string
+          order_id: string
+          place_of_supply_state_code?: string
+          sgst_amount?: number
+          status?: string
+          taxable_amount?: number
+          total_amount?: number
+          total_tax?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          customer_snapshot?: NonNullable<Json>
+          id?: string
+          igst_amount?: number
+          invoice_date?: string
+          invoice_number?: string
+          invoice_type?: string
+          location_id?: string
+          order_id?: string
+          place_of_supply_state_code?: string
+          sgst_amount?: number
+          status?: string
+          taxable_amount?: number
+          total_amount?: number
+          total_tax?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locations: {
         Row: {
           address_line1: string | null
@@ -485,6 +969,554 @@ export type Database = {
           },
         ]
       }
+      loyalty_transactions: {
+        Row: {
+          balance_after: number
+          business_id: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          order_id: string | null
+          points: number
+          reason: string
+          tx_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_after: number
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          order_id?: string | null
+          points: number
+          reason?: string
+          tx_type: string
+        }
+        Update: {
+          balance_after?: number
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          order_id?: string | null
+          points?: number
+          reason?: string
+          tx_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_transactions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loyalty_transactions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loyalty_transactions_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loyalty_transactions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          customization_notes: string
+          discount_amount: number
+          gst_rate_percent: number
+          hsn_sac_snapshot: string
+          id: string
+          igst_amount: number
+          line_total: number
+          order_id: string
+          product_id: string | null
+          product_name_snapshot: string
+          quantity: number
+          sgst_amount: number
+          sku_snapshot: string
+          tax_amount: number
+          tax_inclusive: boolean
+          taxable_amount: number
+          unit_cost_snapshot: number
+          unit_price: number
+          unit_snapshot: string
+          variant_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          customization_notes?: string
+          discount_amount?: number
+          gst_rate_percent?: number
+          hsn_sac_snapshot?: string
+          id?: string
+          igst_amount?: number
+          line_total?: number
+          order_id: string
+          product_id?: string | null
+          product_name_snapshot: string
+          quantity: number
+          sgst_amount?: number
+          sku_snapshot?: string
+          tax_amount?: number
+          tax_inclusive?: boolean
+          taxable_amount?: number
+          unit_cost_snapshot?: number
+          unit_price: number
+          unit_snapshot?: string
+          variant_id?: string | null
+        }
+        Update: {
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          customization_notes?: string
+          discount_amount?: number
+          gst_rate_percent?: number
+          hsn_sac_snapshot?: string
+          id?: string
+          igst_amount?: number
+          line_total?: number
+          order_id?: string
+          product_id?: string | null
+          product_name_snapshot?: string
+          quantity?: number
+          sgst_amount?: number
+          sku_snapshot?: string
+          tax_amount?: number
+          tax_inclusive?: boolean
+          taxable_amount?: number
+          unit_cost_snapshot?: number
+          unit_price?: number
+          unit_snapshot?: string
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_status_history: {
+        Row: {
+          business_id: string
+          changed_by: string | null
+          created_at: string
+          from_status: string | null
+          id: string
+          order_id: string
+          reason: string
+          to_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          changed_by?: string | null
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          order_id: string
+          reason?: string
+          to_status: string
+        }
+        Update: {
+          business_id?: string
+          changed_by?: string | null
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          order_id?: string
+          reason?: string
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_status_history_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_status_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_status_history_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          accounting_status: string
+          assigned_to: string | null
+          balance_due: number | null
+          business_id: string
+          cgst_amount: number
+          channel: string
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          customer_name_snapshot: string
+          customer_phone_snapshot: string
+          delivery_charges: number
+          discount_amount: number
+          fulfillment_type: string
+          id: string
+          idempotency_key: string | null
+          igst_amount: number
+          internal_notes: string
+          location_id: string
+          order_date: string
+          order_number: string
+          order_status: string
+          packaging_charges: number
+          paid_amount: number
+          payment_status: string
+          place_of_supply_state_code: string
+          pos_shift_id: string | null
+          refunded_amount: number
+          scheduled_date: string | null
+          scheduled_time: string | null
+          sgst_amount: number
+          special_instructions: string
+          subtotal: number
+          tax_amount: number
+          taxable_amount: number
+          total_amount: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accounting_status?: string
+          assigned_to?: string | null
+          balance_due?: never
+          business_id: string
+          cgst_amount?: number
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          customer_name_snapshot?: string
+          customer_phone_snapshot?: string
+          delivery_charges?: number
+          discount_amount?: number
+          fulfillment_type?: string
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          internal_notes?: string
+          location_id: string
+          order_date?: string
+          order_number: string
+          order_status?: string
+          packaging_charges?: number
+          paid_amount?: number
+          payment_status?: string
+          place_of_supply_state_code?: string
+          pos_shift_id?: string | null
+          refunded_amount?: number
+          scheduled_date?: string | null
+          scheduled_time?: string | null
+          sgst_amount?: number
+          special_instructions?: string
+          subtotal?: number
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Update: {
+          accounting_status?: string
+          assigned_to?: string | null
+          balance_due?: never
+          business_id?: string
+          cgst_amount?: number
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          customer_name_snapshot?: string
+          customer_phone_snapshot?: string
+          delivery_charges?: number
+          discount_amount?: number
+          fulfillment_type?: string
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          internal_notes?: string
+          location_id?: string
+          order_date?: string
+          order_number?: string
+          order_status?: string
+          packaging_charges?: number
+          paid_amount?: number
+          payment_status?: string
+          place_of_supply_state_code?: string
+          pos_shift_id?: string | null
+          refunded_amount?: number
+          scheduled_date?: string | null
+          scheduled_time?: string | null
+          sgst_amount?: number
+          special_instructions?: string
+          subtotal?: number
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_pos_shift_id_fkey"
+            columns: ["pos_shift_id"]
+            isOneToOne: false
+            referencedRelation: "pos_shifts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_allocations: {
+        Row: {
+          allocated_amount: number
+          business_id: string
+          created_at: string
+          id: string
+          invoice_id: string | null
+          order_id: string
+          payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          allocated_amount: number
+          business_id: string
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          order_id: string
+          payment_id: string
+        }
+        Update: {
+          allocated_amount?: number
+          business_id?: string
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          order_id?: string
+          payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_allocations_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_allocations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          business_id: string
+          created_at: string
+          customer_id: string | null
+          id: string
+          idempotency_key: string | null
+          location_id: string
+          notes: string
+          payment_method: string
+          payment_number: string
+          payment_type: string
+          pos_shift_id: string | null
+          received_at: string
+          received_by: string | null
+          reference_number: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_id: string
+          created_at?: string
+          customer_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          location_id: string
+          notes?: string
+          payment_method: string
+          payment_number: string
+          payment_type?: string
+          pos_shift_id?: string | null
+          received_at?: string
+          received_by?: string | null
+          reference_number?: string
+        }
+        Update: {
+          amount?: number
+          business_id?: string
+          created_at?: string
+          customer_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          location_id?: string
+          notes?: string
+          payment_method?: string
+          payment_number?: string
+          payment_type?: string
+          pos_shift_id?: string | null
+          received_at?: string
+          received_by?: string | null
+          reference_number?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_pos_shift_id_fkey"
+            columns: ["pos_shift_id"]
+            isOneToOne: false
+            referencedRelation: "pos_shifts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_received_by_fkey"
+            columns: ["received_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       permissions: {
         Row: {
           action: string
@@ -515,6 +1547,474 @@ export type Database = {
           module?: string
         }
         Relationships: []
+      }
+      pos_shifts: {
+        Row: {
+          business_id: string
+          cash_variance: number | null
+          closed_at: string | null
+          closed_by: string | null
+          counted_cash: number | null
+          created_at: string
+          expected_cash: number
+          id: string
+          location_id: string
+          notes: string
+          opened_at: string
+          opened_by: string
+          opening_cash: number
+          shift_number: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cash_variance?: number | null
+          closed_at?: string | null
+          closed_by?: string | null
+          counted_cash?: number | null
+          created_at?: string
+          expected_cash?: number
+          id?: string
+          location_id: string
+          notes?: string
+          opened_at?: string
+          opened_by: string
+          opening_cash?: number
+          shift_number: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          cash_variance?: number | null
+          closed_at?: string | null
+          closed_by?: string | null
+          counted_cash?: number | null
+          created_at?: string
+          expected_cash?: number
+          id?: string
+          location_id?: string
+          notes?: string
+          opened_at?: string
+          opened_by?: string
+          opening_cash?: number
+          shift_number?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pos_shifts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pos_shifts_closed_by_fkey"
+            columns: ["closed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pos_shifts_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pos_shifts_opened_by_fkey"
+            columns: ["opened_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_addons: {
+        Row: {
+          business_id: string
+          created_at: string
+          id: string
+          is_available: boolean
+          name: string
+          price: number
+          product_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          id?: string
+          is_available?: boolean
+          name: string
+          price?: number
+          product_id: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          id?: string
+          is_available?: boolean
+          name?: string
+          price?: number
+          product_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_addons_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_addons_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_bundle_items: {
+        Row: {
+          bundle_product_id: string
+          business_id: string
+          component_product_id: string
+          created_at: string
+          id: string
+          quantity: number
+        }
+        ComputedFields: never
+        Insert: {
+          bundle_product_id: string
+          business_id: string
+          component_product_id: string
+          created_at?: string
+          id?: string
+          quantity: number
+        }
+        Update: {
+          bundle_product_id?: string
+          business_id?: string
+          component_product_id?: string
+          created_at?: string
+          id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_bundle_items_bundle_product_id_fkey"
+            columns: ["bundle_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_bundle_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_bundle_items_component_product_id_fkey"
+            columns: ["component_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_categories: {
+        Row: {
+          business_id: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_categories_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_price_history: {
+        Row: {
+          business_id: string
+          changed_by: string | null
+          created_at: string
+          effective_from: string
+          gst_rate_percent: number | null
+          id: string
+          new_price: number
+          old_price: number | null
+          product_id: string
+          reason: string
+          variant_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          changed_by?: string | null
+          created_at?: string
+          effective_from?: string
+          gst_rate_percent?: number | null
+          id?: string
+          new_price: number
+          old_price?: number | null
+          product_id: string
+          reason?: string
+          variant_id?: string | null
+        }
+        Update: {
+          business_id?: string
+          changed_by?: string | null
+          created_at?: string
+          effective_from?: string
+          gst_rate_percent?: number | null
+          id?: string
+          new_price?: number
+          old_price?: number | null
+          product_id?: string
+          reason?: string
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_price_history_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_price_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_price_history_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_price_history_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          business_id: string
+          cost_override: number | null
+          created_at: string
+          id: string
+          is_available: boolean
+          name: string
+          price_override: number | null
+          product_id: string
+          sku: string
+          sort_order: number
+          updated_at: string
+          weight_grams: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cost_override?: number | null
+          created_at?: string
+          id?: string
+          is_available?: boolean
+          name: string
+          price_override?: number | null
+          product_id: string
+          sku: string
+          sort_order?: number
+          updated_at?: string
+          weight_grams?: number | null
+        }
+        Update: {
+          business_id?: string
+          cost_override?: number | null
+          created_at?: string
+          id?: string
+          is_available?: boolean
+          name?: string
+          price_override?: number | null
+          product_id?: string
+          sku?: string
+          sort_order?: number
+          updated_at?: string
+          weight_grams?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          business_id: string
+          category_id: string | null
+          cost_price: number
+          created_at: string
+          created_by: string | null
+          description: string
+          gst_rate_percent: number
+          hsn_sac_code: string | null
+          id: string
+          image_url: string | null
+          is_available: boolean
+          is_bundle: boolean
+          is_customizable: boolean
+          is_eggless: boolean
+          is_seasonal: boolean
+          metadata: NonNullable<Json>
+          name: string
+          prep_time_minutes: number
+          selling_price: number
+          sku: string
+          status: string
+          tax_inclusive: boolean
+          unit: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          category_id?: string | null
+          cost_price?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          gst_rate_percent?: number
+          hsn_sac_code?: string | null
+          id?: string
+          image_url?: string | null
+          is_available?: boolean
+          is_bundle?: boolean
+          is_customizable?: boolean
+          is_eggless?: boolean
+          is_seasonal?: boolean
+          metadata?: NonNullable<Json>
+          name: string
+          prep_time_minutes?: number
+          selling_price: number
+          sku: string
+          status?: string
+          tax_inclusive?: boolean
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          category_id?: string | null
+          cost_price?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          gst_rate_percent?: number
+          hsn_sac_code?: string | null
+          id?: string
+          image_url?: string | null
+          is_available?: boolean
+          is_bundle?: boolean
+          is_customizable?: boolean
+          is_eggless?: boolean
+          is_seasonal?: boolean
+          metadata?: NonNullable<Json>
+          name?: string
+          prep_time_minutes?: number
+          selling_price?: number
+          sku?: string
+          status?: string
+          tax_inclusive?: boolean
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -583,6 +2083,101 @@ export type Database = {
             columns: ["default_location_id"]
             isOneToOne: false
             referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      refunds: {
+        Row: {
+          amount: number
+          business_id: string
+          created_at: string
+          id: string
+          idempotency_key: string | null
+          location_id: string
+          order_id: string
+          payment_id: string | null
+          pos_shift_id: string | null
+          processed_at: string
+          processed_by: string | null
+          reason: string
+          refund_method: string
+          refund_number: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_id: string
+          created_at?: string
+          id?: string
+          idempotency_key?: string | null
+          location_id: string
+          order_id: string
+          payment_id?: string | null
+          pos_shift_id?: string | null
+          processed_at?: string
+          processed_by?: string | null
+          reason?: string
+          refund_method: string
+          refund_number: string
+        }
+        Update: {
+          amount?: number
+          business_id?: string
+          created_at?: string
+          id?: string
+          idempotency_key?: string | null
+          location_id?: string
+          order_id?: string
+          payment_id?: string | null
+          pos_shift_id?: string | null
+          processed_at?: string
+          processed_by?: string | null
+          reason?: string
+          refund_method?: string
+          refund_number?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "refunds_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refunds_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refunds_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refunds_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refunds_pos_shift_id_fkey"
+            columns: ["pos_shift_id"]
+            isOneToOne: false
+            referencedRelation: "pos_shifts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refunds_processed_by_fkey"
+            columns: ["processed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -798,7 +2393,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      rpc_adjust_loyalty_points: {
+        Args: {
+          p_customer_id: string
+          p_order_id?: string
+          p_points: number
+          p_reason?: string
+          p_tx_type: string
+        }
+        Returns: Json
+      }
+      rpc_complete_pos_sale: { Args: { p_payload: Json }; Returns: Json }
+      rpc_create_order: { Args: { p_payload: Json }; Returns: Json }
+      rpc_generate_order_invoice: {
+        Args: { p_invoice_type?: string; p_order_id: string }
+        Returns: Json
+      }
+      rpc_process_order_refund: { Args: { p_payload: Json }; Returns: Json }
+      rpc_record_order_payment: { Args: { p_payload: Json }; Returns: Json }
+      rpc_update_order_status: {
+        Args: { p_order_id: string; p_reason?: string; p_to_status: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
