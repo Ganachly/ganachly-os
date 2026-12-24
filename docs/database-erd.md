@@ -27,6 +27,12 @@ Schema migrations are applied phase by phase. **Phase 2 (13 tables) is applied &
 - Orders & POS: `pos_shifts`, `orders` (generated `balance_due`), `order_items` (frozen snapshots), `order_status_history` (immutable), `invoices`, `invoice_items`, `payments`, `payment_allocations`, `refunds`
 - Atomic `SECURITY INVOKER` RPCs: `rpc_create_order`, `rpc_record_order_payment`, `rpc_generate_order_invoice`, `rpc_complete_pos_sale`, `rpc_update_order_status`, `rpc_process_order_refund`, `rpc_adjust_loyalty_points`
 
+## Applied & RLS-Verified Tables (Phase 4 — Bakery Operations)
+- Inventory (9): `inventory_categories` (9 starter categories seeded), `inventory_units` (7 units seeded: `g`, `kg`, `ml`, `l`, `pcs`, `box`, `pack`), `unit_conversions` (`kg->g = 1000`, `l->ml = 1000`), `inventory_items`, `inventory_batches`, `stock_movements` (immutable append-only via trigger + partial unique `idempotency_key`), `stock_reservations`, `stock_counts`, `stock_count_items` (generated `variance_qty`)
+- Recipes & Costing (5): `recipes`, `recipe_versions`, `recipe_ingredients`, `recipe_cost_snapshots` (immutable append-only via trigger), `recipe_cost_overrides` (immutable append-only via trigger, requires `recipes.cost_override`)
+- Production & Wastage (6): `production_plans`, `production_batches`, `production_consumption` (generated `variance_qty`), `production_tasks`, `quality_checks`, `wastage_records`
+- Atomic `SECURITY INVOKER` RPCs: `rpc_post_stock_movement`, `rpc_record_wastage`, `rpc_create_production_batch`, `rpc_complete_production_batch`
+
 ```mermaid
 erDiagram
     businesses ||--o{ locations : has

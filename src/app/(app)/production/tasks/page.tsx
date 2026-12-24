@@ -1,15 +1,28 @@
-import { ModuleWorkspaceScaffold } from "@/components/shared/ModuleWorkspaceScaffold";
-import { moduleContract } from "@/modules/production";
+import { AccessDeniedCard } from "@/components/shared/AccessDeniedCard";
+import { requirePageAuth, userHasPermission } from "@/lib/auth/session";
+import { ProductionTasksClient, listProductionTasks } from "@/modules/production";
 
-export default function ProductionTasksPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProductionTasksPage() {
+  const ctx = await requirePageAuth();
+  if (!userHasPermission(ctx, "production.view")) {
+    return <AccessDeniedCard permission="production.view" />;
+  }
+  const tasks = await listProductionTasks(ctx.businessId);
+
   return (
-    <ModuleWorkspaceScaffold
-      moduleId={moduleContract.id}
-      pageTitle="Kitchen Tasks"
-      pageDescription="Assign preparation, baking, cooling, and packing tasks to staff."
-      activeHref="/production/tasks"
-      plannedCapabilities={moduleContract.capabilities}
-      dataRules={moduleContract.dataRules}
-    />
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-[#4A281C]">Kitchen Tasks</h1>
+        <p className="text-sm text-[#4A281C]/70">
+          Stage-by-stage checklist generated for each production batch (prep, mixing, baking, cooling, QC).
+        </p>
+      </div>
+      <ProductionTasksClient
+        tasks={tasks}
+        canExecute={ctx.permissions.includes("production.execute")}
+      />
+    </div>
   );
 }

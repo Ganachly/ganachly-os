@@ -1,15 +1,49 @@
-import { ModuleWorkspaceScaffold } from "@/components/shared/ModuleWorkspaceScaffold";
-import { moduleContract } from "@/modules/production";
+import { AccessDeniedCard } from "@/components/shared/AccessDeniedCard";
+import { requirePageAuth, userHasPermission } from "@/lib/auth/session";
+import { listInventoryItems } from "@/modules/inventory";
+import {
+  WastageClient,
+  listProductionBatches,
+  listWastageRecords,
+} from "@/modules/production";
 
-export default function ProductionWastagePage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProductionWastagePage() {
+  const ctx = await requirePageAuth();
+  if (!userHasPermission(ctx, "production.view")) {
+    return <AccessDeniedCard permission="production.view" />;
+  }
+  const [records, items, batches] = await Promise.all([
+    listWastageRecords(ctx.businessId),
+    listInventoryItems(ctx.businessId),
+    listProductionBatches(ctx.businessId),
+  ]);
+
   return (
-    <ModuleWorkspaceScaffold
-      moduleId={moduleContract.id}
-      pageTitle="Production Wastage"
-      pageDescription="Log rejected units, spoilage, and production variance."
-      activeHref="/production/wastage"
-      plannedCapabilities={moduleContract.capabilities}
-      dataRules={moduleContract.dataRules}
-    />
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-[#4A281C]">Wastage & Expiry Write-Offs</h1>
+        <p className="text-sm text-[#4A281C]/70">
+          Atomically deducts lost stock via FEFO and tracks estimated monetary loss in INR.
+        </p>
+      </div>
+      <WastageClient
+        records={records}
+        items={items.map((i) => ({
+          id: i.id,
+          name: i.name,
+          sku: i.sku,
+          baseUnitId: i.baseUnitId,
+          baseUnitCode: i.baseUnitCode,
+        }))}
+        batches={batches}
+        canRecord={
+          ctx.permissions.includes("production.execute") ||
+          ctx.permissions.includes("production.qc") ||
+          ctx.permissions.includes("inventory.adjust")
+        }
+      />
+    </div>
   );
 }

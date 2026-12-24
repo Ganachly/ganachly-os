@@ -641,6 +641,287 @@ export type Database = {
           },
         ]
       }
+      inventory_batches: {
+        Row: {
+          batch_number: string
+          business_id: string
+          created_at: string
+          expiry_date: string | null
+          id: string
+          initial_qty: number
+          inventory_item_id: string
+          location_id: string
+          manufacturing_date: string | null
+          notes: string
+          received_date: string
+          remaining_qty: number
+          source_ref_id: string | null
+          source_ref_type: string | null
+          status: string
+          unit_cost: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          batch_number: string
+          business_id: string
+          created_at?: string
+          expiry_date?: string | null
+          id?: string
+          initial_qty?: number
+          inventory_item_id: string
+          location_id: string
+          manufacturing_date?: string | null
+          notes?: string
+          received_date?: string
+          remaining_qty?: number
+          source_ref_id?: string | null
+          source_ref_type?: string | null
+          status?: string
+          unit_cost?: number
+          updated_at?: string
+        }
+        Update: {
+          batch_number?: string
+          business_id?: string
+          created_at?: string
+          expiry_date?: string | null
+          id?: string
+          initial_qty?: number
+          inventory_item_id?: string
+          location_id?: string
+          manufacturing_date?: string | null
+          notes?: string
+          received_date?: string
+          remaining_qty?: number
+          source_ref_id?: string | null
+          source_ref_type?: string | null
+          status?: string
+          unit_cost?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_batches_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_categories: {
+        Row: {
+          business_id: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_categories_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_items: {
+        Row: {
+          avg_unit_cost: number
+          base_unit_id: string
+          business_id: string
+          category_id: string | null
+          created_at: string
+          current_qty: number
+          gst_rate_percent: number
+          id: string
+          is_active: boolean
+          item_type: string
+          last_purchase_cost: number
+          linked_product_id: string | null
+          max_stock: number | null
+          min_stock: number
+          name: string
+          notes: string
+          reorder_level: number
+          reserved_qty: number
+          sku: string
+          storage_location: string
+          track_batches: boolean
+          track_expiry: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avg_unit_cost?: number
+          base_unit_id: string
+          business_id: string
+          category_id?: string | null
+          created_at?: string
+          current_qty?: number
+          gst_rate_percent?: number
+          id?: string
+          is_active?: boolean
+          item_type?: string
+          last_purchase_cost?: number
+          linked_product_id?: string | null
+          max_stock?: number | null
+          min_stock?: number
+          name: string
+          notes?: string
+          reorder_level?: number
+          reserved_qty?: number
+          sku: string
+          storage_location?: string
+          track_batches?: boolean
+          track_expiry?: boolean
+          updated_at?: string
+        }
+        Update: {
+          avg_unit_cost?: number
+          base_unit_id?: string
+          business_id?: string
+          category_id?: string | null
+          created_at?: string
+          current_qty?: number
+          gst_rate_percent?: number
+          id?: string
+          is_active?: boolean
+          item_type?: string
+          last_purchase_cost?: number
+          linked_product_id?: string | null
+          max_stock?: number | null
+          min_stock?: number
+          name?: string
+          notes?: string
+          reorder_level?: number
+          reserved_qty?: number
+          sku?: string
+          storage_location?: string
+          track_batches?: boolean
+          track_expiry?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_items_base_unit_id_fkey"
+            columns: ["base_unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_items_linked_product_id_fkey"
+            columns: ["linked_product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_units: {
+        Row: {
+          business_id: string
+          code: string
+          created_at: string
+          id: string
+          is_active: boolean
+          is_base: boolean
+          name: string
+          unit_type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          code: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_base?: boolean
+          name: string
+          unit_type: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          code?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_base?: boolean
+          name?: string
+          unit_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_units_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invitations: {
         Row: {
           accepted_at: string | null
@@ -1912,6 +2193,399 @@ export type Database = {
           },
         ]
       }
+      production_batches: {
+        Row: {
+          actual_cost: number
+          actual_output_qty: number
+          actual_unit_cost: number
+          assigned_to: string | null
+          batch_number: string
+          business_id: string
+          completed_at: string | null
+          cost_snapshot_id: string | null
+          created_at: string
+          created_by: string | null
+          finished_item_id: string | null
+          id: string
+          idempotency_key: string | null
+          location_id: string
+          notes: string
+          order_id: string | null
+          plan_id: string | null
+          planned_cost: number
+          planned_output_qty: number
+          product_id: string | null
+          recipe_id: string
+          recipe_version_id: string
+          rejected_qty: number
+          scale_factor: number
+          scheduled_date: string
+          started_at: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_cost?: number
+          actual_output_qty?: number
+          actual_unit_cost?: number
+          assigned_to?: string | null
+          batch_number: string
+          business_id: string
+          completed_at?: string | null
+          cost_snapshot_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          finished_item_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          location_id: string
+          notes?: string
+          order_id?: string | null
+          plan_id?: string | null
+          planned_cost?: number
+          planned_output_qty: number
+          product_id?: string | null
+          recipe_id: string
+          recipe_version_id: string
+          rejected_qty?: number
+          scale_factor?: number
+          scheduled_date?: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          actual_cost?: number
+          actual_output_qty?: number
+          actual_unit_cost?: number
+          assigned_to?: string | null
+          batch_number?: string
+          business_id?: string
+          completed_at?: string | null
+          cost_snapshot_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          finished_item_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          location_id?: string
+          notes?: string
+          order_id?: string | null
+          plan_id?: string | null
+          planned_cost?: number
+          planned_output_qty?: number
+          product_id?: string | null
+          recipe_id?: string
+          recipe_version_id?: string
+          rejected_qty?: number
+          scale_factor?: number
+          scheduled_date?: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "production_batches_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_cost_snapshot_id_fkey"
+            columns: ["cost_snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "recipe_cost_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_finished_item_id_fkey"
+            columns: ["finished_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "production_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_batches_recipe_version_id_fkey"
+            columns: ["recipe_version_id"]
+            isOneToOne: false
+            referencedRelation: "recipe_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      production_consumption: {
+        Row: {
+          actual_qty: number
+          business_id: string
+          created_at: string
+          id: string
+          inventory_item_id: string
+          planned_qty: number
+          production_batch_id: string
+          total_cost: number
+          unit_cost_snapshot: number
+          unit_id: string
+          updated_at: string
+          variance_qty: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          actual_qty?: number
+          business_id: string
+          created_at?: string
+          id?: string
+          inventory_item_id: string
+          planned_qty?: number
+          production_batch_id: string
+          total_cost?: number
+          unit_cost_snapshot?: number
+          unit_id: string
+          updated_at?: string
+          variance_qty?: never
+        }
+        Update: {
+          actual_qty?: number
+          business_id?: string
+          created_at?: string
+          id?: string
+          inventory_item_id?: string
+          planned_qty?: number
+          production_batch_id?: string
+          total_cost?: number
+          unit_cost_snapshot?: number
+          unit_id?: string
+          updated_at?: string
+          variance_qty?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "production_consumption_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_consumption_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_consumption_production_batch_id_fkey"
+            columns: ["production_batch_id"]
+            isOneToOne: false
+            referencedRelation: "production_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_consumption_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      production_plans: {
+        Row: {
+          approved_by: string | null
+          business_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          location_id: string
+          notes: string
+          plan_date: string
+          plan_number: string
+          shift_label: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_by?: string | null
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id: string
+          notes?: string
+          plan_date?: string
+          plan_number: string
+          shift_label?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_by?: string | null
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id?: string
+          notes?: string
+          plan_date?: string
+          plan_number?: string
+          shift_label?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "production_plans_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_plans_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_plans_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_plans_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      production_tasks: {
+        Row: {
+          assigned_to: string | null
+          business_id: string
+          completed_at: string | null
+          created_at: string
+          id: string
+          notes: string
+          production_batch_id: string
+          sort_order: number
+          stage: string
+          started_at: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          business_id: string
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string
+          production_batch_id: string
+          sort_order?: number
+          stage?: string
+          started_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          business_id?: string
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string
+          production_batch_id?: string
+          sort_order?: number
+          stage?: string
+          started_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "production_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_tasks_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "production_tasks_production_batch_id_fkey"
+            columns: ["production_batch_id"]
+            isOneToOne: false
+            referencedRelation: "production_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           business_id: string
@@ -2083,6 +2757,501 @@ export type Database = {
             columns: ["default_location_id"]
             isOneToOne: false
             referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quality_checks: {
+        Row: {
+          appearance_score: number | null
+          business_id: string
+          check_status: string
+          checked_at: string
+          checked_by: string | null
+          created_at: string
+          id: string
+          notes: string
+          production_batch_id: string
+          taste_score: number | null
+          temp_check_ok: boolean
+          texture_score: number | null
+          updated_at: string
+          weight_check_ok: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          appearance_score?: number | null
+          business_id: string
+          check_status: string
+          checked_at?: string
+          checked_by?: string | null
+          created_at?: string
+          id?: string
+          notes?: string
+          production_batch_id: string
+          taste_score?: number | null
+          temp_check_ok?: boolean
+          texture_score?: number | null
+          updated_at?: string
+          weight_check_ok?: boolean
+        }
+        Update: {
+          appearance_score?: number | null
+          business_id?: string
+          check_status?: string
+          checked_at?: string
+          checked_by?: string | null
+          created_at?: string
+          id?: string
+          notes?: string
+          production_batch_id?: string
+          taste_score?: number | null
+          temp_check_ok?: boolean
+          texture_score?: number | null
+          updated_at?: string
+          weight_check_ok?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quality_checks_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quality_checks_checked_by_fkey"
+            columns: ["checked_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quality_checks_production_batch_id_fkey"
+            columns: ["production_batch_id"]
+            isOneToOne: false
+            referencedRelation: "production_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recipe_cost_overrides: {
+        Row: {
+          business_id: string
+          calculated_unit_cost: number
+          created_at: string
+          id: string
+          overridden_by: string | null
+          overridden_unit_cost: number
+          reason: string
+          recipe_id: string
+          recipe_version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          calculated_unit_cost?: number
+          created_at?: string
+          id?: string
+          overridden_by?: string | null
+          overridden_unit_cost: number
+          reason: string
+          recipe_id: string
+          recipe_version_id: string
+        }
+        Update: {
+          business_id?: string
+          calculated_unit_cost?: number
+          created_at?: string
+          id?: string
+          overridden_by?: string | null
+          overridden_unit_cost?: number
+          reason?: string
+          recipe_id?: string
+          recipe_version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recipe_cost_overrides_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_overrides_overridden_by_fkey"
+            columns: ["overridden_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_overrides_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_overrides_recipe_version_id_fkey"
+            columns: ["recipe_version_id"]
+            isOneToOne: false
+            referencedRelation: "recipe_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recipe_cost_snapshots: {
+        Row: {
+          business_id: string
+          cost_per_unit: number
+          created_at: string
+          created_by: string | null
+          id: string
+          ingredient_cost: number
+          labor_cost: number
+          line_breakdown: NonNullable<Json>
+          overhead_cost: number
+          packaging_cost: number
+          production_batch_id: string | null
+          recipe_id: string
+          recipe_version_id: string
+          selling_price_snapshot: number | null
+          snapshot_type: string
+          total_batch_cost: number
+          yield_qty: number
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cost_per_unit?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          ingredient_cost?: number
+          labor_cost?: number
+          line_breakdown?: NonNullable<Json>
+          overhead_cost?: number
+          packaging_cost?: number
+          production_batch_id?: string | null
+          recipe_id: string
+          recipe_version_id: string
+          selling_price_snapshot?: number | null
+          snapshot_type?: string
+          total_batch_cost?: number
+          yield_qty: number
+        }
+        Update: {
+          business_id?: string
+          cost_per_unit?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          ingredient_cost?: number
+          labor_cost?: number
+          line_breakdown?: NonNullable<Json>
+          overhead_cost?: number
+          packaging_cost?: number
+          production_batch_id?: string | null
+          recipe_id?: string
+          recipe_version_id?: string
+          selling_price_snapshot?: number | null
+          snapshot_type?: string
+          total_batch_cost?: number
+          yield_qty?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_recipe_cost_snapshots_batch"
+            columns: ["production_batch_id"]
+            isOneToOne: false
+            referencedRelation: "production_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_snapshots_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_snapshots_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_snapshots_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_cost_snapshots_recipe_version_id_fkey"
+            columns: ["recipe_version_id"]
+            isOneToOne: false
+            referencedRelation: "recipe_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recipe_ingredients: {
+        Row: {
+          business_id: string
+          created_at: string
+          id: string
+          inventory_item_id: string
+          is_packaging: boolean
+          notes: string
+          quantity: number
+          recipe_version_id: string
+          sort_order: number
+          unit_id: string
+          updated_at: string
+          wastage_percent: number
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          id?: string
+          inventory_item_id: string
+          is_packaging?: boolean
+          notes?: string
+          quantity: number
+          recipe_version_id: string
+          sort_order?: number
+          unit_id: string
+          updated_at?: string
+          wastage_percent?: number
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          id?: string
+          inventory_item_id?: string
+          is_packaging?: boolean
+          notes?: string
+          quantity?: number
+          recipe_version_id?: string
+          sort_order?: number
+          unit_id?: string
+          updated_at?: string
+          wastage_percent?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recipe_ingredients_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_ingredients_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_ingredients_recipe_version_id_fkey"
+            columns: ["recipe_version_id"]
+            isOneToOne: false
+            referencedRelation: "recipe_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_ingredients_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recipe_versions: {
+        Row: {
+          baking_duration_minutes: number | null
+          baking_temp_c: number | null
+          business_id: string
+          change_notes: string
+          cooling_time_minutes: number | null
+          created_at: string
+          created_by: string | null
+          equipment_notes: string
+          id: string
+          instructions: string
+          labor_cost_per_batch: number
+          labor_time_minutes: number
+          overhead_cost_per_batch: number
+          packaging_cost_per_batch: number
+          portion_size: string
+          recipe_id: string
+          shelf_life_hours: number | null
+          status: string
+          storage_instructions: string
+          updated_at: string
+          version_label: string
+          version_number: number
+          yield_qty: number
+          yield_unit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          baking_duration_minutes?: number | null
+          baking_temp_c?: number | null
+          business_id: string
+          change_notes?: string
+          cooling_time_minutes?: number | null
+          created_at?: string
+          created_by?: string | null
+          equipment_notes?: string
+          id?: string
+          instructions?: string
+          labor_cost_per_batch?: number
+          labor_time_minutes?: number
+          overhead_cost_per_batch?: number
+          packaging_cost_per_batch?: number
+          portion_size?: string
+          recipe_id: string
+          shelf_life_hours?: number | null
+          status?: string
+          storage_instructions?: string
+          updated_at?: string
+          version_label?: string
+          version_number: number
+          yield_qty: number
+          yield_unit_id: string
+        }
+        Update: {
+          baking_duration_minutes?: number | null
+          baking_temp_c?: number | null
+          business_id?: string
+          change_notes?: string
+          cooling_time_minutes?: number | null
+          created_at?: string
+          created_by?: string | null
+          equipment_notes?: string
+          id?: string
+          instructions?: string
+          labor_cost_per_batch?: number
+          labor_time_minutes?: number
+          overhead_cost_per_batch?: number
+          packaging_cost_per_batch?: number
+          portion_size?: string
+          recipe_id?: string
+          shelf_life_hours?: number | null
+          status?: string
+          storage_instructions?: string
+          updated_at?: string
+          version_label?: string
+          version_number?: number
+          yield_qty?: number
+          yield_unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recipe_versions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_versions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_versions_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_versions_yield_unit_id_fkey"
+            columns: ["yield_unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recipes: {
+        Row: {
+          business_id: string
+          code: string
+          created_at: string
+          created_by: string | null
+          current_version_id: string | null
+          description: string
+          id: string
+          is_active: boolean
+          name: string
+          product_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          current_version_id?: string | null
+          description?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          product_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          current_version_id?: string | null
+          description?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          product_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_recipes_current_version"
+            columns: ["current_version_id"]
+            isOneToOne: false
+            referencedRelation: "recipe_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipes_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipes_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
             referencedColumns: ["id"]
           },
         ]
@@ -2271,6 +3440,437 @@ export type Database = {
           },
         ]
       }
+      stock_count_items: {
+        Row: {
+          adjusted: boolean
+          adjustment_reason: string
+          batch_id: string | null
+          business_id: string
+          counted_qty: number
+          created_at: string
+          id: string
+          inventory_item_id: string
+          stock_count_id: string
+          system_qty: number
+          updated_at: string
+          variance_qty: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          adjusted?: boolean
+          adjustment_reason?: string
+          batch_id?: string | null
+          business_id: string
+          counted_qty?: number
+          created_at?: string
+          id?: string
+          inventory_item_id: string
+          stock_count_id: string
+          system_qty?: number
+          updated_at?: string
+          variance_qty?: never
+        }
+        Update: {
+          adjusted?: boolean
+          adjustment_reason?: string
+          batch_id?: string | null
+          business_id?: string
+          counted_qty?: number
+          created_at?: string
+          id?: string
+          inventory_item_id?: string
+          stock_count_id?: string
+          system_qty?: number
+          updated_at?: string
+          variance_qty?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_count_items_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_items_stock_count_id_fkey"
+            columns: ["stock_count_id"]
+            isOneToOne: false
+            referencedRelation: "stock_counts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_counts: {
+        Row: {
+          approved_by: string | null
+          business_id: string
+          completed_at: string | null
+          count_date: string
+          count_number: string
+          created_at: string
+          created_by: string | null
+          id: string
+          location_id: string
+          notes: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_by?: string | null
+          business_id: string
+          completed_at?: string | null
+          count_date?: string
+          count_number: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id: string
+          notes?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_by?: string | null
+          business_id?: string
+          completed_at?: string | null
+          count_date?: string
+          count_number?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id?: string
+          notes?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_counts_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_counts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_counts_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_counts_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_movements: {
+        Row: {
+          balance_after: number
+          batch_id: string | null
+          business_id: string
+          created_at: string
+          created_by: string | null
+          destination_location_id: string | null
+          direction: string
+          id: string
+          idempotency_key: string | null
+          inventory_item_id: string
+          is_negative_override: boolean
+          location_id: string
+          movement_type: string
+          quantity: number
+          reason: string
+          reference_id: string | null
+          reference_number: string | null
+          reference_type: string | null
+          source_location_id: string | null
+          total_cost: number
+          unit_cost: number
+          unit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_after: number
+          batch_id?: string | null
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          destination_location_id?: string | null
+          direction: string
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id: string
+          is_negative_override?: boolean
+          location_id: string
+          movement_type: string
+          quantity: number
+          reason?: string
+          reference_id?: string | null
+          reference_number?: string | null
+          reference_type?: string | null
+          source_location_id?: string | null
+          total_cost?: number
+          unit_cost?: number
+          unit_id: string
+        }
+        Update: {
+          balance_after?: number
+          batch_id?: string | null
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          destination_location_id?: string | null
+          direction?: string
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id?: string
+          is_negative_override?: boolean
+          location_id?: string
+          movement_type?: string
+          quantity?: number
+          reason?: string
+          reference_id?: string | null
+          reference_number?: string | null
+          reference_type?: string | null
+          source_location_id?: string | null
+          total_cost?: number
+          unit_cost?: number
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_movements_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_destination_location_id_fkey"
+            columns: ["destination_location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_source_location_id_fkey"
+            columns: ["source_location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_reservations: {
+        Row: {
+          batch_id: string | null
+          business_id: string
+          consumed_qty: number
+          created_at: string
+          created_by: string | null
+          id: string
+          inventory_item_id: string
+          location_id: string
+          reference_id: string
+          reference_type: string
+          reserved_qty: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          batch_id?: string | null
+          business_id: string
+          consumed_qty?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          inventory_item_id: string
+          location_id: string
+          reference_id: string
+          reference_type: string
+          reserved_qty: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          batch_id?: string | null
+          business_id?: string
+          consumed_qty?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          inventory_item_id?: string
+          location_id?: string
+          reference_id?: string
+          reference_type?: string
+          reserved_qty?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_reservations_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_reservations_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      unit_conversions: {
+        Row: {
+          business_id: string
+          created_at: string
+          factor: number
+          from_unit_id: string
+          id: string
+          inventory_item_id: string | null
+          to_unit_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          factor: number
+          from_unit_id: string
+          id?: string
+          inventory_item_id?: string | null
+          to_unit_id: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          factor?: number
+          from_unit_id?: string
+          id?: string
+          inventory_item_id?: string | null
+          to_unit_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "unit_conversions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "unit_conversions_from_unit_id_fkey"
+            columns: ["from_unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "unit_conversions_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "unit_conversions_to_unit_id_fkey"
+            columns: ["to_unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_permissions: {
         Row: {
           business_id: string
@@ -2388,6 +3988,121 @@ export type Database = {
           },
         ]
       }
+      wastage_records: {
+        Row: {
+          batch_id: string | null
+          business_id: string
+          created_at: string
+          estimated_loss: number
+          id: string
+          idempotency_key: string | null
+          inventory_item_id: string
+          location_id: string
+          production_batch_id: string | null
+          quantity: number
+          reason: string
+          recorded_by: string | null
+          stock_movement_id: string | null
+          unit_cost: number
+          unit_id: string
+          wastage_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          batch_id?: string | null
+          business_id: string
+          created_at?: string
+          estimated_loss?: number
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id: string
+          location_id: string
+          production_batch_id?: string | null
+          quantity: number
+          reason: string
+          recorded_by?: string | null
+          stock_movement_id?: string | null
+          unit_cost?: number
+          unit_id: string
+          wastage_type: string
+        }
+        Update: {
+          batch_id?: string | null
+          business_id?: string
+          created_at?: string
+          estimated_loss?: number
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id?: string
+          location_id?: string
+          production_batch_id?: string | null
+          quantity?: number
+          reason?: string
+          recorded_by?: string | null
+          stock_movement_id?: string | null
+          unit_cost?: number
+          unit_id?: string
+          wastage_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wastage_records_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_production_batch_id_fkey"
+            columns: ["production_batch_id"]
+            isOneToOne: false
+            referencedRelation: "production_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_stock_movement_id_fkey"
+            columns: ["stock_movement_id"]
+            isOneToOne: false
+            referencedRelation: "stock_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wastage_records_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -2404,13 +4119,20 @@ export type Database = {
         Returns: Json
       }
       rpc_complete_pos_sale: { Args: { p_payload: Json }; Returns: Json }
+      rpc_complete_production_batch: {
+        Args: { p_payload: Json }
+        Returns: Json
+      }
       rpc_create_order: { Args: { p_payload: Json }; Returns: Json }
+      rpc_create_production_batch: { Args: { p_payload: Json }; Returns: Json }
       rpc_generate_order_invoice: {
         Args: { p_invoice_type?: string; p_order_id: string }
         Returns: Json
       }
+      rpc_post_stock_movement: { Args: { p_payload: Json }; Returns: Json }
       rpc_process_order_refund: { Args: { p_payload: Json }; Returns: Json }
       rpc_record_order_payment: { Args: { p_payload: Json }; Returns: Json }
+      rpc_record_wastage: { Args: { p_payload: Json }; Returns: Json }
       rpc_update_order_status: {
         Args: { p_order_id: string; p_reason?: string; p_to_status: string }
         Returns: Json

@@ -52,7 +52,9 @@ export async function GET(request: Request) {
       ctx.permissions.includes("products.view") ||
       ctx.permissions.includes("customers.view") ||
       ctx.permissions.includes("orders.view") ||
-      ctx.permissions.includes("pos.view");
+      ctx.permissions.includes("pos.view") ||
+      ctx.permissions.includes("inventory.view") ||
+      ctx.permissions.includes("recipes.view");
 
     if (q.length >= 2 && canSearchRecords) {
       try {
@@ -125,6 +127,54 @@ export async function GET(request: Request) {
                   href: `/orders/${o.id}`,
                   module: "Orders",
                   phase: 3,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("inventory.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("inventory_items")
+                .select("id, name, sku, item_type")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,sku.ilike.%${q}%`)
+                .limit(4)
+            ).then(({ data }) => {
+              for (const it of data ?? []) {
+                recordResults.push({
+                  id: `inventory:${it.id}`,
+                  title: it.name,
+                  description: `Inventory · SKU ${it.sku} (${it.item_type.replace(/_/g, " ")})`,
+                  href: `/inventory/items`,
+                  module: "Inventory",
+                  phase: 4,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("recipes.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("recipes")
+                .select("id, name, code")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,code.ilike.%${q}%`)
+                .limit(4)
+            ).then(({ data }) => {
+              for (const r of data ?? []) {
+                recordResults.push({
+                  id: `recipe:${r.id}`,
+                  title: r.name,
+                  description: `Recipe · ${r.code}`,
+                  href: `/recipes/${r.id}`,
+                  module: "Recipes",
+                  phase: 4,
                 });
               }
             })
