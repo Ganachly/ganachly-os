@@ -54,7 +54,9 @@ export async function GET(request: Request) {
       ctx.permissions.includes("orders.view") ||
       ctx.permissions.includes("pos.view") ||
       ctx.permissions.includes("inventory.view") ||
-      ctx.permissions.includes("recipes.view");
+      ctx.permissions.includes("recipes.view") ||
+      ctx.permissions.includes("purchases.view") ||
+      ctx.permissions.includes("finance.view");
 
     if (q.length >= 2 && canSearchRecords) {
       try {
@@ -175,6 +177,73 @@ export async function GET(request: Request) {
                   href: `/recipes/${r.id}`,
                   module: "Recipes",
                   phase: 4,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("purchases.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("suppliers")
+                .select("id, name, supplier_code")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,supplier_code.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const s of data ?? []) {
+                recordResults.push({
+                  id: `supplier:${s.id}`,
+                  title: s.name,
+                  description: `Supplier · ${s.supplier_code}`,
+                  href: `/purchases/suppliers`,
+                  module: "Purchases",
+                  phase: 5,
+                });
+              }
+            }),
+            Promise.resolve(
+              supabase
+                .from("purchase_orders")
+                .select("id, po_number, status")
+                .eq("business_id", ctx.businessId)
+                .ilike("po_number", `%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const po of data ?? []) {
+                recordResults.push({
+                  id: `po:${po.id}`,
+                  title: po.po_number,
+                  description: `Purchase Order · ${po.status}`,
+                  href: `/purchases/orders`,
+                  module: "Purchases",
+                  phase: 5,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("finance.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("expenses")
+                .select("id, expense_number, vendor_name, total_amount")
+                .eq("business_id", ctx.businessId)
+                .or(`expense_number.ilike.%${q}%,vendor_name.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const e of data ?? []) {
+                recordResults.push({
+                  id: `expense:${e.id}`,
+                  title: e.expense_number,
+                  description: `Expense · ${e.vendor_name || "General"} (₹${e.total_amount})`,
+                  href: `/finance/expenses`,
+                  module: "Finance",
+                  phase: 5,
                 });
               }
             })

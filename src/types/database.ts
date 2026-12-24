@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      accounts: {
+        Row: {
+          account_subtype: string
+          account_type: string
+          business_id: string
+          code: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          is_system: boolean
+          name: string
+          normal_balance: string
+          parent_account_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_subtype?: string
+          account_type: string
+          business_id: string
+          code: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          is_system?: boolean
+          name: string
+          normal_balance: string
+          parent_account_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_subtype?: string
+          account_type?: string
+          business_id?: string
+          code?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          is_system?: boolean
+          name?: string
+          normal_balance?: string
+          parent_account_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounts_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -83,6 +147,150 @@ export type Database = {
             columns: ["business_id"]
             isOneToOne: false
             referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_accounts: {
+        Row: {
+          account_kind: string
+          account_name: string
+          account_number_masked: string
+          bank_name: string
+          business_id: string
+          created_at: string
+          id: string
+          ifsc_code: string
+          is_active: boolean
+          is_default: boolean
+          ledger_account_id: string | null
+          opening_balance: number
+          updated_at: string
+          upi_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_kind: string
+          account_name: string
+          account_number_masked?: string
+          bank_name?: string
+          business_id: string
+          created_at?: string
+          id?: string
+          ifsc_code?: string
+          is_active?: boolean
+          is_default?: boolean
+          ledger_account_id?: string | null
+          opening_balance?: number
+          updated_at?: string
+          upi_id?: string
+        }
+        Update: {
+          account_kind?: string
+          account_name?: string
+          account_number_masked?: string
+          bank_name?: string
+          business_id?: string
+          created_at?: string
+          id?: string
+          ifsc_code?: string
+          is_active?: boolean
+          is_default?: boolean
+          ledger_account_id?: string | null
+          opening_balance?: number
+          updated_at?: string
+          upi_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_accounts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_accounts_ledger_account_id_fkey"
+            columns: ["ledger_account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transactions: {
+        Row: {
+          amount: number
+          bank_account_id: string
+          business_id: string
+          created_at: string
+          description: string
+          direction: string
+          id: string
+          is_reconciled: boolean
+          reconciled_at: string | null
+          reconciled_by: string | null
+          reference_number: string
+          source_id: string | null
+          source_type: string
+          txn_date: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          bank_account_id: string
+          business_id: string
+          created_at?: string
+          description?: string
+          direction: string
+          id?: string
+          is_reconciled?: boolean
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reference_number?: string
+          source_id?: string | null
+          source_type?: string
+          txn_date?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          bank_account_id?: string
+          business_id?: string
+          created_at?: string
+          description?: string
+          direction?: string
+          id?: string
+          is_reconciled?: boolean
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reference_number?: string
+          source_id?: string | null
+          source_type?: string
+          txn_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transactions_bank_account_id_fkey"
+            columns: ["bank_account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transactions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transactions_reconciled_by_fkey"
+            columns: ["reconciled_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -537,6 +745,201 @@ export type Database = {
           },
         ]
       }
+      expense_categories: {
+        Row: {
+          business_id: string
+          created_at: string
+          default_account_id: string | null
+          description: string
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          default_account_id?: string | null
+          description?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          default_account_id?: string | null
+          description?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expense_categories_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expense_categories_default_account_id_fkey"
+            columns: ["default_account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      expenses: {
+        Row: {
+          approval_status: string
+          business_id: string
+          category_id: string
+          cgst_amount: number
+          created_at: string
+          created_by: string | null
+          description: string
+          expense_date: string
+          expense_number: string
+          gst_rate_percent: number
+          id: string
+          idempotency_key: string | null
+          igst_amount: number
+          invoice_number: string
+          is_recurring: boolean
+          itc_eligibility: string
+          journal_entry_id: string | null
+          location_id: string | null
+          payment_method: string
+          payment_status: string
+          recurrence_interval: string
+          sgst_amount: number
+          supplier_id: string | null
+          tax_amount: number
+          taxable_amount: number
+          total_amount: number
+          updated_at: string
+          vendor_gstin: string
+          vendor_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval_status?: string
+          business_id: string
+          category_id: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          expense_date?: string
+          expense_number: string
+          gst_rate_percent?: number
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          invoice_number?: string
+          is_recurring?: boolean
+          itc_eligibility?: string
+          journal_entry_id?: string | null
+          location_id?: string | null
+          payment_method?: string
+          payment_status?: string
+          recurrence_interval?: string
+          sgst_amount?: number
+          supplier_id?: string | null
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount: number
+          updated_at?: string
+          vendor_gstin?: string
+          vendor_name?: string
+        }
+        Update: {
+          approval_status?: string
+          business_id?: string
+          category_id?: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          expense_date?: string
+          expense_number?: string
+          gst_rate_percent?: number
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          invoice_number?: string
+          is_recurring?: boolean
+          itc_eligibility?: string
+          journal_entry_id?: string | null
+          location_id?: string | null
+          payment_method?: string
+          payment_status?: string
+          recurrence_interval?: string
+          sgst_amount?: number
+          supplier_id?: string | null
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+          vendor_gstin?: string
+          vendor_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expenses_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expenses_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "expense_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expenses_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expenses_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expenses_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expenses_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feature_flags: {
         Row: {
           business_id: string
@@ -580,6 +983,283 @@ export type Database = {
           {
             foreignKeyName: "feature_flags_updated_by_fkey"
             columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goods_receipt_items: {
+        Row: {
+          accepted_qty: number
+          batch_number: string
+          business_id: string
+          created_at: string
+          expiry_date: string | null
+          goods_receipt_id: string
+          id: string
+          inventory_item_id: string
+          manufacturing_date: string | null
+          purchase_order_item_id: string | null
+          received_qty: number
+          rejected_qty: number
+          stock_movement_id: string | null
+          unit_cost: number
+          unit_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_qty?: number
+          batch_number?: string
+          business_id: string
+          created_at?: string
+          expiry_date?: string | null
+          goods_receipt_id: string
+          id?: string
+          inventory_item_id: string
+          manufacturing_date?: string | null
+          purchase_order_item_id?: string | null
+          received_qty: number
+          rejected_qty?: number
+          stock_movement_id?: string | null
+          unit_cost?: number
+          unit_id: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_qty?: number
+          batch_number?: string
+          business_id?: string
+          created_at?: string
+          expiry_date?: string | null
+          goods_receipt_id?: string
+          id?: string
+          inventory_item_id?: string
+          manufacturing_date?: string | null
+          purchase_order_item_id?: string | null
+          received_qty?: number
+          rejected_qty?: number
+          stock_movement_id?: string | null
+          unit_cost?: number
+          unit_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goods_receipt_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_goods_receipt_id_fkey"
+            columns: ["goods_receipt_id"]
+            isOneToOne: false
+            referencedRelation: "goods_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_purchase_order_item_id_fkey"
+            columns: ["purchase_order_item_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_stock_movement_id_fkey"
+            columns: ["stock_movement_id"]
+            isOneToOne: false
+            referencedRelation: "stock_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipt_items_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goods_receipts: {
+        Row: {
+          business_id: string
+          challan_number: string
+          created_at: string
+          grn_number: string
+          id: string
+          idempotency_key: string | null
+          location_id: string
+          notes: string
+          purchase_order_id: string | null
+          qc_status: string
+          received_by: string | null
+          received_date: string
+          status: string
+          supplier_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          challan_number?: string
+          created_at?: string
+          grn_number: string
+          id?: string
+          idempotency_key?: string | null
+          location_id: string
+          notes?: string
+          purchase_order_id?: string | null
+          qc_status?: string
+          received_by?: string | null
+          received_date?: string
+          status?: string
+          supplier_id: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          challan_number?: string
+          created_at?: string
+          grn_number?: string
+          id?: string
+          idempotency_key?: string | null
+          location_id?: string
+          notes?: string
+          purchase_order_id?: string | null
+          qc_status?: string
+          received_by?: string | null
+          received_date?: string
+          status?: string
+          supplier_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goods_receipts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_received_by_fkey"
+            columns: ["received_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goods_receipts_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gst_returns_working: {
+        Row: {
+          business_id: string
+          created_at: string
+          financial_year: string
+          generated_at: string
+          generated_by: string | null
+          id: string
+          net_tax_payable: number
+          notes: string
+          period_month: number
+          period_year: number
+          return_type: string
+          status: string
+          total_eligible_itc_cgst: number
+          total_eligible_itc_igst: number
+          total_eligible_itc_sgst: number
+          total_output_cgst: number
+          total_output_igst: number
+          total_output_sgst: number
+          total_outward_taxable: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          financial_year: string
+          generated_at?: string
+          generated_by?: string | null
+          id?: string
+          net_tax_payable?: number
+          notes?: string
+          period_month: number
+          period_year: number
+          return_type: string
+          status?: string
+          total_eligible_itc_cgst?: number
+          total_eligible_itc_igst?: number
+          total_eligible_itc_sgst?: number
+          total_output_cgst?: number
+          total_output_igst?: number
+          total_output_sgst?: number
+          total_outward_taxable?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          financial_year?: string
+          generated_at?: string
+          generated_by?: string | null
+          id?: string
+          net_tax_payable?: number
+          notes?: string
+          period_month?: number
+          period_year?: number
+          return_type?: string
+          status?: string
+          total_eligible_itc_cgst?: number
+          total_eligible_itc_igst?: number
+          total_eligible_itc_sgst?: number
+          total_output_cgst?: number
+          total_output_igst?: number
+          total_output_sgst?: number
+          total_outward_taxable?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gst_returns_working_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gst_returns_working_generated_by_fkey"
+            columns: ["generated_by"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -1186,6 +1866,161 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journal_entries: {
+        Row: {
+          business_id: string
+          created_at: string
+          entry_date: string
+          entry_number: string
+          id: string
+          idempotency_key: string | null
+          location_id: string | null
+          narration: string
+          posted_at: string | null
+          posted_by: string | null
+          reference_number: string
+          reversal_reason: string
+          reversed_entry_id: string | null
+          source_id: string | null
+          source_type: string
+          status: string
+          total_credit: number
+          total_debit: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          entry_date?: string
+          entry_number: string
+          id?: string
+          idempotency_key?: string | null
+          location_id?: string | null
+          narration: string
+          posted_at?: string | null
+          posted_by?: string | null
+          reference_number?: string
+          reversal_reason?: string
+          reversed_entry_id?: string | null
+          source_id?: string | null
+          source_type?: string
+          status?: string
+          total_credit?: number
+          total_debit?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          entry_date?: string
+          entry_number?: string
+          id?: string
+          idempotency_key?: string | null
+          location_id?: string | null
+          narration?: string
+          posted_at?: string | null
+          posted_by?: string | null
+          reference_number?: string
+          reversal_reason?: string
+          reversed_entry_id?: string | null
+          source_id?: string | null
+          source_type?: string
+          status?: string
+          total_credit?: number
+          total_debit?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entries_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_posted_by_fkey"
+            columns: ["posted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entries_reversed_entry_id_fkey"
+            columns: ["reversed_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journal_entry_lines: {
+        Row: {
+          account_id: string
+          business_id: string
+          created_at: string
+          credit_amount: number
+          debit_amount: number
+          description: string
+          id: string
+          journal_entry_id: string
+          line_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          business_id: string
+          created_at?: string
+          credit_amount?: number
+          debit_amount?: number
+          description?: string
+          id?: string
+          journal_entry_id: string
+          line_number: number
+        }
+        Update: {
+          account_id?: string
+          business_id?: string
+          created_at?: string
+          credit_amount?: number
+          debit_amount?: number
+          description?: string
+          id?: string
+          journal_entry_id?: string
+          line_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_entry_lines_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_entry_lines_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
             referencedColumns: ["id"]
           },
         ]
@@ -2761,6 +3596,448 @@ export type Database = {
           },
         ]
       }
+      purchase_order_items: {
+        Row: {
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          gst_rate_percent: number
+          hsn_sac_code: string
+          id: string
+          igst_amount: number
+          inventory_item_id: string
+          item_name_snapshot: string
+          line_total: number
+          ordered_qty: number
+          purchase_order_id: string
+          received_qty: number
+          sgst_amount: number
+          sku_snapshot: string
+          taxable_amount: number
+          unit_id: string
+          unit_price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          gst_rate_percent?: number
+          hsn_sac_code?: string
+          id?: string
+          igst_amount?: number
+          inventory_item_id: string
+          item_name_snapshot: string
+          line_total?: number
+          ordered_qty: number
+          purchase_order_id: string
+          received_qty?: number
+          sgst_amount?: number
+          sku_snapshot?: string
+          taxable_amount?: number
+          unit_id: string
+          unit_price?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          gst_rate_percent?: number
+          hsn_sac_code?: string
+          id?: string
+          igst_amount?: number
+          inventory_item_id?: string
+          item_name_snapshot?: string
+          line_total?: number
+          ordered_qty?: number
+          purchase_order_id?: string
+          received_qty?: number
+          sgst_amount?: number
+          sku_snapshot?: string
+          taxable_amount?: number
+          unit_id?: string
+          unit_price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_order_items_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_orders: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          created_by: string | null
+          discount_amount: number
+          expected_date: string | null
+          id: string
+          idempotency_key: string | null
+          igst_amount: number
+          location_id: string
+          notes: string
+          order_date: string
+          payment_terms_days: number
+          po_number: string
+          requisition_id: string | null
+          sgst_amount: number
+          status: string
+          subtotal: number
+          supplier_id: string
+          supplier_state_code: string
+          tax_amount: number
+          taxable_amount: number
+          total_amount: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          discount_amount?: number
+          expected_date?: string | null
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          location_id: string
+          notes?: string
+          order_date?: string
+          payment_terms_days?: number
+          po_number: string
+          requisition_id?: string | null
+          sgst_amount?: number
+          status?: string
+          subtotal?: number
+          supplier_id: string
+          supplier_state_code?: string
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          discount_amount?: number
+          expected_date?: string | null
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          location_id?: string
+          notes?: string
+          order_date?: string
+          payment_terms_days?: number
+          po_number?: string
+          requisition_id?: string | null
+          sgst_amount?: number
+          status?: string
+          subtotal?: number
+          supplier_id?: string
+          supplier_state_code?: string
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_orders_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_requisition_id_fkey"
+            columns: ["requisition_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_requisitions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_requisitions: {
+        Row: {
+          approved_by: string | null
+          business_id: string
+          created_at: string
+          id: string
+          location_id: string
+          notes: string
+          req_number: string
+          requested_by: string | null
+          requested_date: string
+          required_by_date: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_by?: string | null
+          business_id: string
+          created_at?: string
+          id?: string
+          location_id: string
+          notes?: string
+          req_number: string
+          requested_by?: string | null
+          requested_date?: string
+          required_by_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_by?: string | null
+          business_id?: string
+          created_at?: string
+          id?: string
+          location_id?: string
+          notes?: string
+          req_number?: string
+          requested_by?: string | null
+          requested_date?: string
+          required_by_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_requisitions_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requisitions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requisitions_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requisitions_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_returns: {
+        Row: {
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          created_by: string | null
+          id: string
+          igst_amount: number
+          inventory_item_id: string
+          journal_entry_id: string | null
+          location_id: string
+          quantity: number
+          reason: string
+          return_date: string
+          return_number: string
+          sgst_amount: number
+          stock_movement_id: string | null
+          supplier_id: string
+          supplier_invoice_id: string | null
+          taxable_amount: number
+          total_amount: number
+          unit_cost: number
+          unit_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          igst_amount?: number
+          inventory_item_id: string
+          journal_entry_id?: string | null
+          location_id: string
+          quantity: number
+          reason?: string
+          return_date?: string
+          return_number: string
+          sgst_amount?: number
+          stock_movement_id?: string | null
+          supplier_id: string
+          supplier_invoice_id?: string | null
+          taxable_amount?: number
+          total_amount?: number
+          unit_cost?: number
+          unit_id: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          igst_amount?: number
+          inventory_item_id?: string
+          journal_entry_id?: string | null
+          location_id?: string
+          quantity?: number
+          reason?: string
+          return_date?: string
+          return_number?: string
+          sgst_amount?: number
+          stock_movement_id?: string | null
+          supplier_id?: string
+          supplier_invoice_id?: string | null
+          taxable_amount?: number
+          total_amount?: number
+          unit_cost?: number
+          unit_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_returns_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_stock_movement_id_fkey"
+            columns: ["stock_movement_id"]
+            isOneToOne: false
+            referencedRelation: "stock_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_supplier_invoice_id_fkey"
+            columns: ["supplier_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_returns_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quality_checks: {
         Row: {
           appearance_score: number | null
@@ -3252,6 +4529,74 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reconciliations: {
+        Row: {
+          bank_account_id: string
+          book_closing_balance: number
+          business_id: string
+          created_at: string
+          difference_amount: number | null
+          id: string
+          notes: string
+          reconciled_by: string | null
+          statement_closing_balance: number
+          statement_date: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bank_account_id: string
+          book_closing_balance?: number
+          business_id: string
+          created_at?: string
+          difference_amount?: never
+          id?: string
+          notes?: string
+          reconciled_by?: string | null
+          statement_closing_balance?: number
+          statement_date: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          bank_account_id?: string
+          book_closing_balance?: number
+          business_id?: string
+          created_at?: string
+          difference_amount?: never
+          id?: string
+          notes?: string
+          reconciled_by?: string | null
+          statement_closing_balance?: number
+          statement_date?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reconciliations_bank_account_id_fkey"
+            columns: ["bank_account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reconciliations_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reconciliations_reconciled_by_fkey"
+            columns: ["reconciled_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -3808,6 +5153,395 @@ export type Database = {
           },
         ]
       }
+      supplier_invoices: {
+        Row: {
+          balance_due: number | null
+          business_id: string
+          cgst_amount: number
+          created_at: string
+          created_by: string | null
+          due_date: string | null
+          goods_receipt_id: string | null
+          id: string
+          idempotency_key: string | null
+          igst_amount: number
+          internal_bill_number: string
+          invoice_date: string
+          itc_eligibility: string
+          itc_reason: string
+          journal_entry_id: string | null
+          location_id: string
+          notes: string
+          paid_amount: number
+          payment_status: string
+          purchase_order_id: string | null
+          sgst_amount: number
+          subtotal: number
+          supplier_gstin: string
+          supplier_id: string
+          supplier_invoice_number: string
+          supplier_state_code: string
+          tax_amount: number
+          taxable_amount: number
+          total_amount: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_due?: never
+          business_id: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          due_date?: string | null
+          goods_receipt_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          internal_bill_number: string
+          invoice_date?: string
+          itc_eligibility?: string
+          itc_reason?: string
+          journal_entry_id?: string | null
+          location_id: string
+          notes?: string
+          paid_amount?: number
+          payment_status?: string
+          purchase_order_id?: string | null
+          sgst_amount?: number
+          subtotal?: number
+          supplier_gstin?: string
+          supplier_id: string
+          supplier_invoice_number: string
+          supplier_state_code?: string
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Update: {
+          balance_due?: never
+          business_id?: string
+          cgst_amount?: number
+          created_at?: string
+          created_by?: string | null
+          due_date?: string | null
+          goods_receipt_id?: string | null
+          id?: string
+          idempotency_key?: string | null
+          igst_amount?: number
+          internal_bill_number?: string
+          invoice_date?: string
+          itc_eligibility?: string
+          itc_reason?: string
+          journal_entry_id?: string | null
+          location_id?: string
+          notes?: string
+          paid_amount?: number
+          payment_status?: string
+          purchase_order_id?: string | null
+          sgst_amount?: number
+          subtotal?: number
+          supplier_gstin?: string
+          supplier_id?: string
+          supplier_invoice_number?: string
+          supplier_state_code?: string
+          tax_amount?: number
+          taxable_amount?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "supplier_invoices_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_invoices_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_invoices_goods_receipt_id_fkey"
+            columns: ["goods_receipt_id"]
+            isOneToOne: false
+            referencedRelation: "goods_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_invoices_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_invoices_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_invoices_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_invoices_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      supplier_payments: {
+        Row: {
+          amount: number
+          bank_account_id: string | null
+          business_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          idempotency_key: string | null
+          journal_entry_id: string | null
+          notes: string
+          payment_date: string
+          payment_method: string
+          payment_number: string
+          reference_number: string
+          supplier_id: string
+          supplier_invoice_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          bank_account_id?: string | null
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          idempotency_key?: string | null
+          journal_entry_id?: string | null
+          notes?: string
+          payment_date?: string
+          payment_method: string
+          payment_number: string
+          reference_number?: string
+          supplier_id: string
+          supplier_invoice_id?: string | null
+        }
+        Update: {
+          amount?: number
+          bank_account_id?: string | null
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          idempotency_key?: string | null
+          journal_entry_id?: string | null
+          notes?: string
+          payment_date?: string
+          payment_method?: string
+          payment_number?: string
+          reference_number?: string
+          supplier_id?: string
+          supplier_invoice_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "supplier_payments_bank_account_id_fkey"
+            columns: ["bank_account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_supplier_invoice_id_fkey"
+            columns: ["supplier_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      suppliers: {
+        Row: {
+          address: string
+          bank_account_number: string
+          bank_ifsc: string
+          bank_name: string
+          business_id: string
+          city: string
+          contact_person: string
+          created_at: string
+          email: string
+          gstin: string
+          id: string
+          is_active: boolean
+          name: string
+          notes: string
+          pan: string
+          payment_terms_days: number
+          phone: string
+          product_categories: string[]
+          state: string
+          state_code: string
+          supplier_code: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          bank_account_number?: string
+          bank_ifsc?: string
+          bank_name?: string
+          business_id: string
+          city?: string
+          contact_person?: string
+          created_at?: string
+          email?: string
+          gstin?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string
+          pan?: string
+          payment_terms_days?: number
+          phone?: string
+          product_categories?: string[]
+          state?: string
+          state_code?: string
+          supplier_code: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          bank_account_number?: string
+          bank_ifsc?: string
+          bank_name?: string
+          business_id?: string
+          city?: string
+          contact_person?: string
+          created_at?: string
+          email?: string
+          gstin?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string
+          pan?: string
+          payment_terms_days?: number
+          phone?: string
+          product_categories?: string[]
+          state?: string
+          state_code?: string
+          supplier_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suppliers_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tax_rates: {
+        Row: {
+          business_id: string
+          created_at: string
+          effective_from: string
+          effective_to: string | null
+          hsn_sac_code: string
+          id: string
+          is_active: boolean
+          is_default: boolean
+          name: string
+          notes: string
+          rate_percent: number
+          supply_category: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          effective_from?: string
+          effective_to?: string | null
+          hsn_sac_code?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          name: string
+          notes?: string
+          rate_percent: number
+          supply_category?: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          effective_from?: string
+          effective_to?: string | null
+          hsn_sac_code?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          name?: string
+          notes?: string
+          rate_percent?: number
+          supply_category?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_rates_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       unit_conversions: {
         Row: {
           business_id: string
@@ -4129,10 +5863,16 @@ export type Database = {
         Args: { p_invoice_type?: string; p_order_id: string }
         Returns: Json
       }
+      rpc_post_journal_entry: { Args: { p_payload: Json }; Returns: Json }
       rpc_post_stock_movement: { Args: { p_payload: Json }; Returns: Json }
       rpc_process_order_refund: { Args: { p_payload: Json }; Returns: Json }
+      rpc_receive_purchase_goods: { Args: { p_payload: Json }; Returns: Json }
+      rpc_record_expense: { Args: { p_payload: Json }; Returns: Json }
       rpc_record_order_payment: { Args: { p_payload: Json }; Returns: Json }
+      rpc_record_supplier_invoice: { Args: { p_payload: Json }; Returns: Json }
+      rpc_record_supplier_payment: { Args: { p_payload: Json }; Returns: Json }
       rpc_record_wastage: { Args: { p_payload: Json }; Returns: Json }
+      rpc_reverse_journal_entry: { Args: { p_payload: Json }; Returns: Json }
       rpc_update_order_status: {
         Args: { p_order_id: string; p_reason?: string; p_to_status: string }
         Returns: Json

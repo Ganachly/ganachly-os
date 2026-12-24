@@ -33,6 +33,13 @@ Schema migrations are applied phase by phase. **Phase 2 (13 tables) is applied &
 - Production & Wastage (6): `production_plans`, `production_batches`, `production_consumption` (generated `variance_qty`), `production_tasks`, `quality_checks`, `wastage_records`
 - Atomic `SECURITY INVOKER` RPCs: `rpc_post_stock_movement`, `rpc_record_wastage`, `rpc_create_production_batch`, `rpc_complete_production_batch`
 
+## Applied & RLS-Verified Tables (Phase 5 — Purchasing, Finance & Indian GST)
+- Purchasing (9): `suppliers`, `purchase_requisitions`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `supplier_invoices` (generated `balance_due`, separate `itc_eligibility`), `supplier_payments` (immutable append-only), `purchase_returns`
+- Finance & Double-Entry Accounting (8): `accounts` (31 starter COA seeded), `journal_entries` (guarded immutable trigger allowing only `posted→reversed`), `journal_entry_lines` (immutable append-only, strict debit-xor-credit CHECK), `expense_categories` (12 seeded), `expenses`, `bank_accounts` (2 seeded), `bank_transactions`, `reconciliations` (generated `difference_amount`)
+- Indian GST (2): `tax_rates` (5 configurable slabs seeded effective `2026-04-01`), `gst_returns_working`
+- Private helper trigger: `private.guard_journal_entry_mutation()` (`SECURITY DEFINER`, `SET search_path = ''`)
+- Atomic `SECURITY INVOKER` RPCs: `rpc_post_journal_entry`, `rpc_reverse_journal_entry`, `rpc_receive_purchase_goods`, `rpc_record_supplier_invoice`, `rpc_record_supplier_payment`, `rpc_record_expense`
+
 ```mermaid
 erDiagram
     businesses ||--o{ locations : has
