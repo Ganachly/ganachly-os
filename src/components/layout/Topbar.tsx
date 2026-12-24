@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
+  LogOut,
   Menu,
   Search,
   ShieldCheck,
-  User,
   Wifi,
   WifiOff,
-  LogIn,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
@@ -23,13 +22,23 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { signOutAction } from "@/modules/auth";
+import type { UserNavSummary } from "@/lib/auth/session";
 
 interface TopbarProps {
+  user: UserNavSummary;
   onOpenMobileMenu: () => void;
   onOpenSearch: () => void;
 }
 
-export function Topbar({ onOpenMobileMenu, onOpenSearch }: TopbarProps) {
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return `${parts[0]![0] ?? ""}${parts[parts.length - 1]![0] ?? ""}`.toUpperCase();
+}
+
+export function Topbar({ user, onOpenMobileMenu, onOpenSearch }: TopbarProps) {
   const [online, setOnline] = useState(true);
 
   useEffect(() => {
@@ -105,30 +114,40 @@ export function Topbar({ onOpenMobileMenu, onOpenSearch }: TopbarProps) {
               variant="secondary"
               size="icon"
               aria-label="Account menu"
-              className="rounded-full border border-caramel/30"
+              className="rounded-full border border-caramel/35 text-xs font-bold text-chocolate"
             >
-              <User className="h-4 w-4 text-chocolate" />
+              {getInitials(user.fullName)}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="w-60">
             <DropdownMenuLabel>
-              <p className="text-foreground font-semibold">Workspace Session</p>
-              <p className="text-[11px] font-normal text-muted-foreground">
-                RBAC auth activates in Phase 2
+              <p className="truncate text-foreground font-semibold">
+                {user.fullName}
               </p>
+              <p className="truncate text-[11px] font-normal text-muted-foreground">
+                {user.email}
+              </p>
+              <Badge variant="caramel" className="mt-1.5 text-[10px]">
+                {user.roleLabel}
+              </Badge>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="/settings/security">
                 <ShieldCheck className="h-4 w-4 text-caramel-dark" />
-                Security Settings
+                Security &amp; MFA
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/login">
-                <LogIn className="h-4 w-4 text-caramel-dark" />
-                Sign In Page
-              </Link>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault();
+                void signOutAction();
+              }}
+              className="text-destructive focus:text-destructive"
+            >
+              <LogOut className="h-4 w-4" />
+              Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

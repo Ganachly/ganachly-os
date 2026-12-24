@@ -1,9 +1,13 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getPublicEnv, isSupabaseConfigured } from "@/lib/env";
 import { IntegrationUnavailableError } from "@/lib/errors";
+import type { Database } from "@/types/database";
 
-export async function createServerSupabaseClient() {
+export async function createServerSupabaseClient(): Promise<
+  SupabaseClient<Database>
+> {
   if (!isSupabaseConfigured()) {
     throw new IntegrationUnavailableError(
       "Database connection is not configured yet.",
@@ -22,7 +26,9 @@ export async function createServerSupabaseClient() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+        setAll(
+          cookiesToSet: { name: string; value: string; options: CookieOptions }[]
+        ) {
           try {
             for (const { name, value, options } of cookiesToSet) {
               cookieStore.set(name, value, options);
@@ -34,5 +40,5 @@ export async function createServerSupabaseClient() {
         },
       },
     }
-  );
+  ) as unknown as SupabaseClient<Database>;
 }

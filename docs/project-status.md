@@ -1,13 +1,13 @@
 # Ganachly OS — Project Status
 
-Last updated: **2026-12-24 (Phase 1 Completed)**
+Last updated: **2026-12-24 (Phase 2 Completed)**
 
 | Phase | Status | Notes |
 |---|---|---|
 | Phase 0 — Discovery & Planning | **Completed** | Architecture, route map, ERD, module DAG, security plan documented in `docs/`. |
-| Phase 1 — Foundation | **Completed & Verified** | Supabase `ganachly-os` (`ieickdjwiwberphrhvjr`, `ap-south-1`) healthy & reachable. Next.js 15.5.31 + TS strict + Tailwind v4 + 21 module contracts + 102 built routes + isolation boundaries + core libs. Typecheck 0 errors, lint 0 errors, 7/7 test files (23/23 tests) passed, build succeeded, smoke tests passed (HTTP 200 on all tested routes + live `/api/health` reachable). |
-| Phase 2 — Auth, DB & RBAC | **Next** | Core schema migrations, 9 built-in roles + custom roles, granular permissions, RLS policies + `get_advisors` audit, immutable `audit_logs`, `/login` + reset password + MFA, `/settings/users`, `/settings/roles`, `/audit-logs`. |
-| Phase 3 — Core Business | **Not Started** | Products, Customers, Orders, POS. |
+| Phase 1 — Foundation | **Completed & Verified** | Next.js 15.5.31 + TS strict + Tailwind v4 + 21 module contracts + 102 routes + core libs. |
+| Phase 2 — Auth, DB & RBAC | **Completed & Verified** | 3 SQL migrations applied (13 tables, 9 roles, 62 perms, 209 mappings, 18 feature flags, Owner invite for `hardikkush987@gmail.com`). `get_advisors` security = **0 lints**. Live rolled-back RLS test passed. Auth pages, middleware guards, Settings & Audit Logs implemented. Typecheck 0, lint 0, 11/11 test files (42/42 tests), build (104 routes) & 7/7 smoke checks passed. |
+| Phase 3 — Core Business | **Next** | Products, Customers, Orders & POS (with offline sync queue). |
 | Phase 4 — Bakery Operations | **Not Started** | Inventory, Recipes, Production. |
 | Phase 5 — Purchasing, Finance & GST | **Not Started** | Suppliers, POs/GRNs, Double-entry Accounting, Indian GST. |
 | Phase 6 — Events, Employees & Assets | **Not Started** | Stalls/Events, HR/Payroll, Equipment/Assets. |
@@ -16,16 +16,21 @@ Last updated: **2026-12-24 (Phase 1 Completed)**
 | Phase 9 — Deployment Preparation | **Not Started** | GitHub, Vercel, `os.ganachly.in`, production smoke tests. |
 
 ## Environment & External Services
-- **Supabase Project**: `ganachly-os` (`ieickdjwiwberphrhvjr`) in `ap-south-1` — Status: `ACTIVE_HEALTHY` (`reachable`, 695ms latency verified via `/api/health`)
-- **Local Node.js**: `v26.15.1` (`C:\Program Files\nodejs`)
-- **Local Git**: `2.56.1.windows.2` (`C:\Program Files\Git\cmd`)
-- **Missing Optional Server Secrets** (add in `.env.local` when needed):
-  - `SUPABASE_SERVICE_ROLE_KEY` (needed in Phase 2 for Owner-only user creation)
-  - `GEMINI_API_KEY` (needed in Phase 7 for live Google Gemini AI Business Assistant)
+- **Supabase Project**: `ganachly-os` (`ieickdjwiwberphrhvjr`) in `ap-south-1` — Status: `ACTIVE_HEALTHY` (`reachable` verified via `/api/health`)
+- **Database Migrations Applied**:
+  - `202612240001_phase2_core_auth_rbac_tables.sql`
+  - `202612240002_phase2_rls_and_helpers.sql`
+  - `202612240003_phase2_seed_ganachly_rbac.sql`
+- **Action Needed by Owner (Local `.env.local` & Auth Bootstrap)**:
+  - `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` currently contains a publishable key (`sb_publishable_...`) instead of the **Secret key (`sb_secret_...`)** / legacy `service_role` JWT. Replace it locally, then run `npm run bootstrap:owner` (or add `hardikkush987@gmail.com` in Supabase Dashboard → Authentication → Users) and disable public signups in Supabase Auth settings.
+  - `GEMINI_API_KEY` remains empty (optional until Phase 7).
 
-## Phase 1 Verification Summary
-- `npm run typecheck` (`tsc --noEmit`): **PASS (0 errors)**
-- `npm run lint` (`eslint .`): **PASS (0 errors)**
-- `npm run test` (`vitest run`): **PASS (7 test files, 23 tests)**
-- `npm run build` (`next build`): **PASS (102/102 routes built)**
-- Production smoke test (`next start`): **PASS** (`/login`, `/dashboard`, `/orders`, `/pos`, `/inventory`, `/finance`, `/gst`, `/settings`, `/api/v1/search?q=gstr`, and live `/api/health` all HTTP 200; sandboxed `/api/health` gracefully degraded to HTTP 503)
+## Phase 2 Verification Summary
+- `supabase_mcp:get_advisors` (`security`): **0 lints (`[]`)**
+- `supabase_mcp:get_advisors` (`performance`): **0 FK/RLS warnings** (27 `INFO: unused_index` expected on empty tables)
+- Live PostgreSQL RLS test (`execute_sql`, rolled back): **PASS** (`ALL_RLS_TESTS_PASSED_ROLLBACK`)
+- `npm run typecheck`: **PASS (0 errors)**
+- `npm run lint`: **PASS (0 errors, 0 warnings)**
+- `npm run test`: **PASS (11 test files, 42/42 tests)**
+- `npm run build`: **PASS (104 routes)**
+- Smoke tests: `/login` 200, `/forgot-password` 200, `/dashboard` 307 → `/login?next=%2Fdashboard`, `/audit-logs` 307 → `/login?next=%2Faudit-logs`, `/api/v1/search?q=pos` 401, `POST /api/v1/admin/users` 401, live `/api/health` 200 (`reachable`).

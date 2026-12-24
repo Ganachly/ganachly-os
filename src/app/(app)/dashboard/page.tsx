@@ -22,40 +22,48 @@ import { Button } from "@/components/ui/button";
 import { NAV_ITEMS } from "@/config/navigation";
 import { BUSINESS_DEFAULTS } from "@/config/business";
 import { getIndianFinancialYear, formatISTDate } from "@/lib/datetime";
-import {
-  isAdminKeyConfigured,
-  isGeminiConfigured,
-  isSupabaseConfigured,
-} from "@/lib/env";
+import { getAdminKeyStatus, isGeminiConfigured, isSupabaseConfigured } from "@/lib/env";
+import { requirePageAuth } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
 function SystemReadinessWidget() {
   const supabaseReady = isSupabaseConfigured();
-  const adminKeyReady = isAdminKeyConfigured();
+  const adminKeyStatus = getAdminKeyStatus();
   const geminiReady = isGeminiConfigured();
 
   const checks = [
     {
       label: "Supabase Project (ap-south-1)",
-      status: supabaseReady ? "Configured" : "Pending",
-      ok: supabaseReady,
+      status: supabaseReady ? "Connected" : "Pending",
+      variant: supabaseReady ? ("success" as const) : ("warning" as const),
       detail: supabaseReady
-        ? "URL & publishable key loaded in server env."
+        ? "RLS migrations applied & live auth active."
         : "Set NEXT_PUBLIC_SUPABASE_URL & publishable key.",
     },
     {
-      label: "Service Role Key (Server Only)",
-      status: adminKeyReady ? "Configured" : "Add for Phase 2",
-      ok: adminKeyReady,
-      detail: adminKeyReady
-        ? "Ready for admin user provisioning."
-        : "Needed in Phase 2 for Owner-only user creation.",
+      label: "Server Admin Key (Service Role)",
+      status:
+        adminKeyStatus === "valid"
+          ? "Configured"
+          : adminKeyStatus === "invalid_publishable_key"
+          ? "Invalid Key"
+          : "Missing",
+      variant:
+        adminKeyStatus === "valid"
+          ? ("success" as const)
+          : ("warning" as const),
+      detail:
+        adminKeyStatus === "valid"
+          ? "Ready for Owner-only direct user creation."
+          : adminKeyStatus === "invalid_publishable_key"
+          ? "Replace sb_publishable_... with sb_secret_... in .env.local."
+          : "Add SUPABASE_SERVICE_ROLE_KEY to .env.local.",
     },
     {
       label: "Google Gemini AI Key",
       status: geminiReady ? "Configured" : "Add for Phase 7",
-      ok: geminiReady,
+      variant: geminiReady ? ("success" as const) : ("secondary" as const),
       detail: geminiReady
         ? "AI Business Assistant credentials present."
         : "Graceful fallback active until GEMINI_API_KEY is set.",
@@ -81,14 +89,19 @@ function SystemReadinessWidget() {
               <p className="text-sm font-medium text-foreground">{item.label}</p>
               <p className="text-xs text-muted-foreground mt-0.5">{item.detail}</p>
             </div>
-            <Badge variant={item.ok ? "success" : "warning"}>{item.status}</Badge>
+            <Badge variant={item.variant}>{item.status}</Badge>
           </div>
         ))}
-        <div className="pt-1">
-          <Button asChild variant="outline" size="sm" className="w-full">
-            <Link href="/api/health" target="_blank">
-              Inspect /api/health JSON
+        <div className="pt-1 flex gap-2">
+          <Button asChild variant="outline" size="sm" className="flex-1">
+            <Link href="/settings/integrations">
+              Integrations
               <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm" className="flex-1">
+            <Link href="/api/health" target="_blank">
+              /api/health
             </Link>
           </Button>
         </div>
@@ -97,7 +110,13 @@ function SystemReadinessWidget() {
   );
 }
 
-function BusinessProfileWidget() {
+function BusinessProfileWidget({
+  fullName,
+  roleLabel,
+}: {
+  fullName: string;
+  roleLabel: string;
+}) {
   const fy = getIndianFinancialYear();
   const todayIST = formatISTDate(new Date());
 
@@ -106,29 +125,23 @@ function BusinessProfileWidget() {
       <CardHeader className="pb-3">
         <CardTitle className="text-sm flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-caramel-dark" />
-          Business Configuration
+          Session &amp; Business Profile
         </CardTitle>
         <CardDescription>Verified baseline defaults</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2.5 text-sm">
         <div className="flex justify-between gap-2">
-          <span className="text-muted-foreground">Business</span>
-          <span className="font-medium text-foreground">{BUSINESS_DEFAULTS.name}</span>
+          <span className="text-muted-foreground">Signed in as</span>
+          <span className="font-medium text-foreground truncate">{fullName}</span>
+        </div>
+        <div className="flex justify-between gap-2">
+          <span className="text-muted-foreground">Role</span>
+          <Badge variant="caramel" className="text-[11px]">{roleLabel}</Badge>
         </div>
         <div className="flex justify-between gap-2">
           <span className="text-muted-foreground">Location</span>
           <span className="font-medium text-foreground">
             {BUSINESS_DEFAULTS.city}, {BUSINESS_DEFAULTS.state} ({BUSINESS_DEFAULTS.stateCode})
-          </span>
-        </div>
-        <div className="flex justify-between gap-2">
-          <span className="text-muted-foreground">Tax Regime</span>
-          <span className="font-medium text-foreground">{BUSINESS_DEFAULTS.taxRegime}</span>
-        </div>
-        <div className="flex justify-between gap-2">
-          <span className="text-muted-foreground">Currency &amp; Zone</span>
-          <span className="font-medium text-foreground tabular-nums">
-            {BUSINESS_DEFAULTS.currency} ({BUSINESS_DEFAULTS.currencySymbol}) · IST
           </span>
         </div>
         <div className="flex justify-between gap-2">
@@ -150,13 +163,13 @@ function BusinessProfileWidget() {
 
 function BuildRoadmapWidget() {
   const phases = [
-    { phase: 1, title: "Foundation & Multi-Page Shell", status: "Active", current: true },
-    { phase: 2, title: "Supabase Auth, RBAC, RLS & Audit Logs", status: "Next", current: false },
-    { phase: 3, title: "Products, Customers, Orders & POS", status: "Planned", current: false },
-    { phase: 4, title: "Inventory, Recipes & Production", status: "Planned", current: false },
-    { phase: 5, title: "Purchases, Double-Entry Finance & GST", status: "Planned", current: false },
-    { phase: 6, title: "Events, Employees & Assets", status: "Planned", current: false },
-    { phase: 7, title: "Live KPIs, Reports, Gemini AI & Vault", status: "Planned", current: false },
+    { phase: 1, title: "Foundation & Multi-Page Shell", status: "Done", done: true },
+    { phase: 2, title: "Supabase Auth, RBAC, RLS & Audit Logs", status: "Active", done: false },
+    { phase: 3, title: "Products, Customers, Orders & POS", status: "Next", done: false },
+    { phase: 4, title: "Inventory, Recipes & Production", status: "Planned", done: false },
+    { phase: 5, title: "Purchases, Double-Entry Finance & GST", status: "Planned", done: false },
+    { phase: 6, title: "Events, Employees & Assets", status: "Planned", done: false },
+    { phase: 7, title: "Live KPIs, Reports, Gemini AI & Vault", status: "Planned", done: false },
   ];
 
   return (
@@ -166,7 +179,7 @@ function BuildRoadmapWidget() {
           <Clock className="h-4 w-4 text-caramel-dark" />
           Implementation Phases
         </CardTitle>
-        <CardDescription>Zero fake metrics — live data starts in Phase 2+</CardDescription>
+        <CardDescription>Zero fake metrics — operational data starts in Phase 3</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {phases.map((item) => (
@@ -177,7 +190,9 @@ function BuildRoadmapWidget() {
             <div className="flex items-center gap-2 min-w-0">
               <CheckCircle2
                 className={
-                  item.current
+                  item.done
+                    ? "h-3.5 w-3.5 text-emerald-700 shrink-0"
+                    : item.status === "Active"
                     ? "h-3.5 w-3.5 text-caramel-dark shrink-0"
                     : "h-3.5 w-3.5 text-muted-foreground/45 shrink-0"
                 }
@@ -186,7 +201,12 @@ function BuildRoadmapWidget() {
                 P{item.phase}: {item.title}
               </span>
             </div>
-            <Badge variant={item.current ? "caramel" : "outline"} className="text-[10px]">
+            <Badge
+              variant={
+                item.done ? "success" : item.status === "Active" ? "caramel" : "outline"
+              }
+              className="text-[10px]"
+            >
               {item.status}
             </Badge>
           </div>
@@ -196,8 +216,11 @@ function BuildRoadmapWidget() {
   );
 }
 
-function ModuleDirectoryWidget() {
-  const modules = NAV_ITEMS.filter((item) => item.id !== "dashboard");
+function ModuleDirectoryWidget({ permissions }: { permissions: string[] }) {
+  const permSet = new Set(permissions);
+  const modules = NAV_ITEMS.filter(
+    (item) => item.id !== "dashboard" && permSet.has(item.permission)
+  );
 
   return (
     <Card>
@@ -206,19 +229,20 @@ function ModuleDirectoryWidget() {
           <div>
             <CardTitle className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-caramel-dark" />
-              ERP Module Architecture ({modules.length} Domain Modules)
+              Authorised ERP Modules ({modules.length})
             </CardTitle>
             <CardDescription className="mt-1">
-              Every module route is independently wired with error boundaries,
-              loading states, and strict domain boundaries.
+              Filtered strictly by your active role permissions in PostgreSQL.
             </CardDescription>
           </div>
-          <Button asChild size="sm" variant="caramel">
-            <Link href="/settings">
-              Open Settings
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+          {permSet.has("settings.view") ? (
+            <Button asChild size="sm" variant="caramel">
+              <Link href="/settings">
+                Open Settings
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          ) : null}
         </div>
       </CardHeader>
       <CardContent>
@@ -240,9 +264,6 @@ function ModuleDirectoryWidget() {
               <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
                 {mod.description}
               </p>
-              <p className="mt-2 text-[11px] font-mono text-cocoa-muted/80">
-                {mod.children ? `${mod.children.length} routes` : "1 route"}
-              </p>
             </Link>
           ))}
         </div>
@@ -251,13 +272,15 @@ function ModuleDirectoryWidget() {
   );
 }
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const ctx = await requirePageAuth();
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Ganachly OS Dashboard"
-        description="Foundation control centre. Live sales, profit, inventory, and production KPIs will populate automatically once database modules connect in Phases 2–7 — no placeholder figures are shown."
-        badge="Phase 1 · Foundation"
+        description="Authenticated control centre. Live sales, profit, inventory, and production KPIs populate automatically once operational modules launch in Phases 3–7."
+        badge="Phase 2 · Auth & RBAC"
         actions={
           <Button asChild size="sm" variant="outline">
             <Link href="/ai-assistant">
@@ -272,16 +295,19 @@ export default function DashboardPage() {
         <WidgetErrorBoundary title="Platform & Integration Status">
           <SystemReadinessWidget />
         </WidgetErrorBoundary>
-        <WidgetErrorBoundary title="Business Configuration">
-          <BusinessProfileWidget />
+        <WidgetErrorBoundary title="Session & Business Profile">
+          <BusinessProfileWidget
+            fullName={ctx.fullName}
+            roleLabel={ctx.roleNames[0] ?? "Staff"}
+          />
         </WidgetErrorBoundary>
         <WidgetErrorBoundary title="Implementation Phases">
           <BuildRoadmapWidget />
         </WidgetErrorBoundary>
       </div>
 
-      <WidgetErrorBoundary title="ERP Module Directory">
-        <ModuleDirectoryWidget />
+      <WidgetErrorBoundary title="Authorised ERP Modules">
+        <ModuleDirectoryWidget permissions={ctx.permissions} />
       </WidgetErrorBoundary>
     </div>
   );

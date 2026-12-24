@@ -21,6 +21,7 @@ const serverEnvSchema = publicEnvSchema.extend({
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>;
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
+export type AdminKeyStatus = "valid" | "missing" | "invalid_publishable_key";
 
 function cleanEnvValue(value: string | undefined): string {
   return (value ?? "").trim();
@@ -62,8 +63,19 @@ export function isSupabaseConfigured(): boolean {
   return url.startsWith("https://") && key.length > 0;
 }
 
+export function getAdminKeyStatus(): AdminKeyStatus {
+  const key = cleanEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  if (!key) {
+    return "missing";
+  }
+  if (key.startsWith("sb_publishable_")) {
+    return "invalid_publishable_key";
+  }
+  return "valid";
+}
+
 export function isAdminKeyConfigured(): boolean {
-  return cleanEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY).length > 0;
+  return getAdminKeyStatus() === "valid";
 }
 
 export function isGeminiConfigured(): boolean {

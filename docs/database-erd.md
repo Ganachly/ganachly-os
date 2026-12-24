@@ -2,7 +2,23 @@
 
 All business tables carry `id UUID PRIMARY KEY`, `business_id UUID NOT NULL`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`, and `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`. Outlet/warehouse/event-scoped tables also carry `location_id UUID`.
 
-Schema migrations will be created and verified phase by phase starting in **Phase 2**.
+Schema migrations are applied phase by phase. **Phase 2 (13 tables) is applied & RLS-verified** on `ganachly-os` (`ap-south-1`).
+
+## Applied & RLS-Verified Tables (Phase 2)
+- `public.businesses` (1 row: `Ganachly`, Haryana `06`)
+- `public.locations` (1 row: `FBD-MAIN`)
+- `public.business_settings` (1 row)
+- `public.profiles` (linked 1:1 to `auth.users`)
+- `public.roles` (9 system roles + custom roles)
+- `public.permissions` (62 granular permissions)
+- `public.role_permissions` (209 mappings)
+- `public.user_roles`
+- `public.user_permissions` (explicit `allow`/`deny` overrides)
+- `public.invitations` (pending Owner bootstrap: `hardikkush987@gmail.com`)
+- `public.feature_flags` (18 module flags)
+- `public.idempotency_keys`
+- `public.audit_logs` (append-only immutable via trigger)
+- Private helpers (`private` schema, `SECURITY DEFINER`, `SET search_path = ''`): `current_business_id()`, `is_active_user()`, `is_owner()`, `has_permission(text)`, `guard_profile_update()`, `handle_new_auth_user()`
 
 ```mermaid
 erDiagram

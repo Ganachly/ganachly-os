@@ -7,8 +7,15 @@ import { GlobalSearchDialog } from "@/components/layout/GlobalSearchDialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import type { UserNavSummary } from "@/lib/auth/session";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  user,
+}: {
+  children: React.ReactNode;
+  user: UserNavSummary;
+}) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -16,7 +23,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <TooltipProvider>
       <div className="flex min-h-screen w-full bg-background">
-        {/* Desktop persistent sidebar */}
         <aside
           className={cn(
             "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-border transition-[width] duration-200 sticky top-0 h-screen",
@@ -25,21 +31,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SidebarContent
             collapsed={sidebarCollapsed}
+            permissions={user.permissions}
+            businessName={user.businessName}
             onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           />
         </aside>
 
-        {/* Mobile slide-over navigation */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetContent side="left" className="p-0">
             <SheetTitle>Ganachly OS Navigation</SheetTitle>
-            <SidebarContent onNavigate={() => setMobileMenuOpen(false)} />
+            <SidebarContent
+              permissions={user.permissions}
+              businessName={user.businessName}
+              onNavigate={() => setMobileMenuOpen(false)}
+            />
           </SheetContent>
         </Sheet>
 
-        {/* Main workspace column */}
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar
+            user={user}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onOpenSearch={() => setSearchOpen(true)}
           />

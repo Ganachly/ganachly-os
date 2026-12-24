@@ -1,11 +1,13 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getPublicEnv, isSupabaseConfigured } from "@/lib/env";
+import { isPublicPath } from "@/lib/auth/rbac";
 
 export async function updateSupabaseSession(
   request: NextRequest,
   requestId: string
 ): Promise<NextResponse> {
+  const { pathname } = request.nextUrl;
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-request-id", requestId);
 
@@ -27,7 +29,9 @@ export async function updateSupabaseSession(
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+        setAll(
+          cookiesToSet: { name: string; value: string; options: CookieOptions }[]
+        ) {
           for (const { name, value } of cookiesToSet) {
             request.cookies.set(name, value);
           }
@@ -43,10 +47,43 @@ export async function updateSupabaseSession(
     }
   );
 
-  // Refreshes the auth token cookie when a session exists.
-  // Hard redirect enforcement for protected routes is activated in Phase 2
-  // once Owner bootstrap & RBAC migrations are applied.
-  await supabase.auth.getUser().catch(() => null);
+  // Always call getUser() (server-verified) rather than trusting raw cookies.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+
+  const publicRoute = isPublicPath(pathname);
+
+  if (!user && !publicRoute) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        {
+          error: {
+            code: "UNAUTHORIZED",
+            message: "Please sign in to continue.",
+            requestId,
+          },
+        },
+        { status: 401, headers: { "x-request-id": requestId } }
+      );
+    }
+
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.search = `?next=${encodeURIComponent(pathname)}`;
+    const redirectRes = NextResponse.redirect(loginUrl);
+    redirectRes.headers.set("x-request-id", requestId);
+    return redirectRes;
+  }
+
+  if (user && pathname === "/login") {
+    const dashUrl = request.nextUrl.clone();
+    dashUrl.pathname = "/dashboard";
+    dashUrl.search = "";
+    const redirectRes = NextResponse.redirect(dashUrl);
+    redirectRes.headers.set("x-request-id", requestId);
+    return redirectRes;
+  }
 
   return response;
 }

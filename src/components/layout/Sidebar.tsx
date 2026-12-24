@@ -15,16 +15,21 @@ import {
 
 interface SidebarContentProps {
   collapsed?: boolean;
+  permissions: string[];
+  businessName?: string;
   onToggleCollapse?: () => void;
   onNavigate?: () => void;
 }
 
 export function SidebarContent({
   collapsed = false,
+  permissions,
+  businessName,
   onToggleCollapse,
   onNavigate,
 }: SidebarContentProps) {
   const pathname = usePathname() ?? "/dashboard";
+  const permSet = new Set(permissions);
 
   return (
     <div className="flex h-full flex-col bg-card">
@@ -48,7 +53,7 @@ export function SidebarContent({
                 {BUSINESS_DEFAULTS.appName}
               </p>
               <p className="truncate text-[11px] text-cocoa-muted">
-                Faridabad · INR
+                {businessName ?? "Ganachly"} · INR
               </p>
             </div>
           ) : null}
@@ -84,7 +89,13 @@ export function SidebarContent({
         className="flex-1 overflow-y-auto px-2.5 py-3 space-y-5"
       >
         {NAV_GROUPS.map((group) => {
-          const items = NAV_ITEMS.filter((item) => item.group === group.id);
+          const items = NAV_ITEMS.filter(
+            (item) =>
+              item.group === group.id &&
+              (item.id === "dashboard" || permSet.has(item.permission))
+          );
+          if (items.length === 0) return null;
+
           return (
             <div key={group.id} className="space-y-1">
               {!collapsed ? (
@@ -141,8 +152,8 @@ export function SidebarContent({
       {!collapsed ? (
         <div className="border-t border-border p-3 bg-cream-soft/70 shrink-0">
           <div className="flex items-center justify-between text-[11px] text-cocoa-muted">
-            <span className="font-medium">Phase 1 · Foundation</span>
-            <span className="font-mono">v0.1.0</span>
+            <span className="font-medium">Phase 2 · Auth &amp; RBAC</span>
+            <span className="font-mono">v0.2.0</span>
           </div>
         </div>
       ) : null}
