@@ -2,6 +2,9 @@
   "name": "ganachly-os",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "description": "Ganachly OS — Modular, multi-page bakery ERP and business management platform for Ganachly (Faridabad, Haryana, India).",
   "scripts": {
     "dev": "next dev",
