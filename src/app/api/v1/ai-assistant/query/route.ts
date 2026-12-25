@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requirePermission } from "@/lib/auth/session";
 import { getServerEnv, isGeminiConfigured } from "@/lib/env";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { AppError, toSafeClientError } from "@/lib/errors";
 import {
@@ -17,6 +18,28 @@ export async function POST(request: Request) {
 
   try {
     const ctx = await requirePermission("ai_assistant.query");
+    const rl = checkRateLimit(`ai:${ctx.userId}`, {
+      limit: 20,
+      windowMs: 5 * 60_000,
+    });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many AI queries. Please retry shortly.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rl.retryAfterSeconds),
+            "x-request-id": requestId,
+          },
+        }
+      );
+    }
     const body = await request.json().catch(() => null);
     const parsed = aiQuerySchema.safeParse(body);
 

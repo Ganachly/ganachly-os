@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { getAdminKeyStatus } from "@/lib/env";
 import { recordAuditLog } from "@/lib/audit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { AppError, toSafeClientError } from "@/lib/errors";
 import { createUserSchema } from "@/modules/settings";
 
@@ -14,6 +15,28 @@ export async function POST(request: Request) {
 
   try {
     const ctx = await requirePermission("users.manage");
+    const rl = checkRateLimit(`admin_users:${ctx.userId}`, {
+      limit: 15,
+      windowMs: 5 * 60_000,
+    });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many user provisioning requests. Please retry shortly.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rl.retryAfterSeconds),
+            "x-request-id": requestId,
+          },
+        }
+      );
+    }
     const rawBody = await request.json().catch(() => null);
     const parsed = createUserSchema.safeParse(rawBody);
 

@@ -3,6 +3,7 @@ import { requirePermission } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { recordAuditLog } from "@/lib/audit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { AppError, toSafeClientError } from "@/lib/errors";
 import {
   PRIVATE_DOCUMENT_BUCKET,
@@ -19,6 +20,29 @@ export async function POST(request: Request) {
 
   try {
     const ctx = await requirePermission("documents.upload");
+    const rl = checkRateLimit(`doc_upload:${ctx.userId}`, {
+      limit: 30,
+      windowMs: 5 * 60_000,
+    });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many document uploads. Please retry shortly.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rl.retryAfterSeconds),
+            "x-request-id": requestId,
+          },
+        }
+      );
+    }
     const formData = await request.formData();
     const file = formData.get("file");
     const title = String(formData.get("title") ?? "").trim();

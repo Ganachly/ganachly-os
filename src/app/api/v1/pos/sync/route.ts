@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requirePermission } from "@/lib/auth/session";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { AppError, toSafeClientError } from "@/lib/errors";
 import { posSaleSchema } from "@/modules/pos";
@@ -9,7 +10,29 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   const requestId = request.headers.get("x-request-id") ?? crypto.randomUUID();
   try {
-    await requirePermission("pos.sell");
+    const ctx = await requirePermission("pos.sell");
+    const rl = checkRateLimit(`pos_sync:${ctx.userId}`, {
+      limit: 60,
+      windowMs: 60_000,
+    });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many POS sync requests. Please retry shortly.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rl.retryAfterSeconds),
+            "x-request-id": requestId,
+          },
+        }
+      );
+    }
     const raw = await request.json().catch(() => null);
     const parsed = posSaleSchema.safeParse(raw);
 
