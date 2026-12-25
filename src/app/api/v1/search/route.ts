@@ -56,7 +56,10 @@ export async function GET(request: Request) {
       ctx.permissions.includes("inventory.view") ||
       ctx.permissions.includes("recipes.view") ||
       ctx.permissions.includes("purchases.view") ||
-      ctx.permissions.includes("finance.view");
+      ctx.permissions.includes("finance.view") ||
+      ctx.permissions.includes("events.view") ||
+      ctx.permissions.includes("employees.view") ||
+      ctx.permissions.includes("assets.view");
 
     if (q.length >= 2 && canSearchRecords) {
       try {
@@ -244,6 +247,78 @@ export async function GET(request: Request) {
                   href: `/finance/expenses`,
                   module: "Finance",
                   phase: 5,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("events.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("events")
+                .select("id, event_code, name, status")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,event_code.ilike.%${q}%,venue.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const ev of data ?? []) {
+                recordResults.push({
+                  id: `event:${ev.id}`,
+                  title: ev.name,
+                  description: `Event · ${ev.event_code} (${ev.status})`,
+                  href: `/events/${ev.id}`,
+                  module: "Events",
+                  phase: 6,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("employees.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("employees")
+                .select("id, employee_code, full_name, role_title")
+                .eq("business_id", ctx.businessId)
+                .or(`full_name.ilike.%${q}%,employee_code.ilike.%${q}%,role_title.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const emp of data ?? []) {
+                recordResults.push({
+                  id: `employee:${emp.id}`,
+                  title: emp.full_name,
+                  description: `Employee · ${emp.employee_code} (${emp.role_title})`,
+                  href: `/employees/${emp.id}`,
+                  module: "Employees",
+                  phase: 6,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("assets.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("assets")
+                .select("id, asset_code, name, asset_category")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,asset_code.ilike.%${q}%,brand_model.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const ast of data ?? []) {
+                recordResults.push({
+                  id: `asset:${ast.id}`,
+                  title: ast.name,
+                  description: `Asset · ${ast.asset_code} (${ast.asset_category.replace(/_/g, " ")})`,
+                  href: `/assets/${ast.id}`,
+                  module: "Assets",
+                  phase: 6,
                 });
               }
             })

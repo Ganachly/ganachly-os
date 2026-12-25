@@ -40,6 +40,12 @@ Schema migrations are applied phase by phase. **Phase 2 (13 tables) is applied &
 - Private helper trigger: `private.guard_journal_entry_mutation()` (`SECURITY DEFINER`, `SET search_path = ''`)
 - Atomic `SECURITY INVOKER` RPCs: `rpc_post_journal_entry`, `rpc_reverse_journal_entry`, `rpc_receive_purchase_goods`, `rpc_record_supplier_invoice`, `rpc_record_supplier_payment`, `rpc_record_expense`
 
+## Applied & RLS-Verified Tables (Phase 6 — Events, Employees & Assets)
+- Events & Stalls (5): `events`, `event_expenses`, `event_stock_transfers` (generated `closing_qty`, partial unique `idempotency_key`), `event_sales` (partial unique `idempotency_key`), `event_settlements` (append-only immutable via trigger, requires `events.settle`)
+- Employees & Restricted Payroll (6): `employees` (zero salary columns), `employee_compensation` (strictly gated by `employees.payroll_view`), `employee_attendance`, `employee_shifts`, `employee_tasks`, `salary_records` (generated `net_payable`, strictly gated by `employees.payroll_view`)
+- Assets & Equipment (3): `assets` (generated `current_book_value`), `asset_maintenance`, `asset_depreciation_entries` (append-only immutable via trigger, unique per asset/month)
+- Atomic `SECURITY INVOKER` RPCs: `rpc_transfer_event_stock`, `rpc_settle_event`, `rpc_post_asset_depreciation`
+
 ```mermaid
 erDiagram
     businesses ||--o{ locations : has

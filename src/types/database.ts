@@ -78,6 +78,284 @@ export type Database = {
           },
         ]
       }
+      asset_depreciation_entries: {
+        Row: {
+          asset_id: string
+          business_id: string
+          closing_book_value: number
+          created_at: string
+          depreciation_amount: number
+          financial_year: string
+          id: string
+          journal_entry_id: string | null
+          method: string
+          opening_book_value: number
+          period_month: number
+          period_year: number
+          posted_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          business_id: string
+          closing_book_value?: number
+          created_at?: string
+          depreciation_amount?: number
+          financial_year: string
+          id?: string
+          journal_entry_id?: string | null
+          method: string
+          opening_book_value?: number
+          period_month: number
+          period_year: number
+          posted_by?: string | null
+        }
+        Update: {
+          asset_id?: string
+          business_id?: string
+          closing_book_value?: number
+          created_at?: string
+          depreciation_amount?: number
+          financial_year?: string
+          id?: string
+          journal_entry_id?: string | null
+          method?: string
+          opening_book_value?: number
+          period_month?: number
+          period_year?: number
+          posted_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asset_depreciation_entries_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_depreciation_entries_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_depreciation_entries_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_depreciation_entries_posted_by_fkey"
+            columns: ["posted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      asset_maintenance: {
+        Row: {
+          asset_id: string
+          business_id: string
+          completed_date: string | null
+          cost: number
+          created_at: string
+          created_by: string | null
+          id: string
+          maintenance_type: string
+          next_due_date: string | null
+          notes: string
+          scheduled_date: string
+          status: string
+          technician_name: string
+          updated_at: string
+          vendor_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          business_id: string
+          completed_date?: string | null
+          cost?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          maintenance_type?: string
+          next_due_date?: string | null
+          notes?: string
+          scheduled_date?: string
+          status?: string
+          technician_name?: string
+          updated_at?: string
+          vendor_name?: string
+        }
+        Update: {
+          asset_id?: string
+          business_id?: string
+          completed_date?: string | null
+          cost?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          maintenance_type?: string
+          next_due_date?: string | null
+          notes?: string
+          scheduled_date?: string
+          status?: string
+          technician_name?: string
+          updated_at?: string
+          vendor_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asset_maintenance_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_maintenance_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_maintenance_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assets: {
+        Row: {
+          accumulated_depreciation: number
+          annual_depreciation_rate: number
+          asset_category: string
+          asset_code: string
+          brand_model: string
+          business_id: string
+          condition: string
+          created_at: string
+          current_book_value: number | null
+          depreciation_method: string
+          disposal_date: string | null
+          disposal_proceeds: number | null
+          id: string
+          location_id: string
+          maintenance_interval_days: number | null
+          name: string
+          next_maintenance_date: string | null
+          notes: string
+          purchase_date: string
+          purchase_price: number
+          salvage_value: number
+          serial_number: string
+          status: string
+          supplier_id: string | null
+          supplier_invoice_id: string | null
+          updated_at: string
+          useful_life_months: number
+          warranty_expiry_date: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accumulated_depreciation?: number
+          annual_depreciation_rate?: number
+          asset_category?: string
+          asset_code: string
+          brand_model?: string
+          business_id: string
+          condition?: string
+          created_at?: string
+          current_book_value?: never
+          depreciation_method?: string
+          disposal_date?: string | null
+          disposal_proceeds?: number | null
+          id?: string
+          location_id: string
+          maintenance_interval_days?: number | null
+          name: string
+          next_maintenance_date?: string | null
+          notes?: string
+          purchase_date?: string
+          purchase_price?: number
+          salvage_value?: number
+          serial_number?: string
+          status?: string
+          supplier_id?: string | null
+          supplier_invoice_id?: string | null
+          updated_at?: string
+          useful_life_months?: number
+          warranty_expiry_date?: string | null
+        }
+        Update: {
+          accumulated_depreciation?: number
+          annual_depreciation_rate?: number
+          asset_category?: string
+          asset_code?: string
+          brand_model?: string
+          business_id?: string
+          condition?: string
+          created_at?: string
+          current_book_value?: never
+          depreciation_method?: string
+          disposal_date?: string | null
+          disposal_proceeds?: number | null
+          id?: string
+          location_id?: string
+          maintenance_interval_days?: number | null
+          name?: string
+          next_maintenance_date?: string | null
+          notes?: string
+          purchase_date?: string
+          purchase_price?: number
+          salvage_value?: number
+          serial_number?: string
+          status?: string
+          supplier_id?: string | null
+          supplier_invoice_id?: string | null
+          updated_at?: string
+          useful_life_months?: number
+          warranty_expiry_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assets_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assets_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assets_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assets_supplier_invoice_id_fkey"
+            columns: ["supplier_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -741,6 +1019,840 @@ export type Database = {
             columns: ["business_id"]
             isOneToOne: false
             referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_attendance: {
+        Row: {
+          attendance_date: string
+          business_id: string
+          check_in_time: string
+          check_out_time: string
+          created_at: string
+          employee_id: string
+          hours_worked: number
+          id: string
+          notes: string
+          recorded_by: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attendance_date: string
+          business_id: string
+          check_in_time?: string
+          check_out_time?: string
+          created_at?: string
+          employee_id: string
+          hours_worked?: number
+          id?: string
+          notes?: string
+          recorded_by?: string | null
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          attendance_date?: string
+          business_id?: string
+          check_in_time?: string
+          check_out_time?: string
+          created_at?: string
+          employee_id?: string
+          hours_worked?: number
+          id?: string
+          notes?: string
+          recorded_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_attendance_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_attendance_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_attendance_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_compensation: {
+        Row: {
+          bank_account_masked: string
+          bank_name: string
+          base_salary: number
+          business_id: string
+          created_at: string
+          default_deductions: number
+          effective_from: string
+          employee_id: string
+          hra_allowance: number
+          id: string
+          ifsc_code: string
+          notes: string
+          other_allowances: number
+          pay_basis: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bank_account_masked?: string
+          bank_name?: string
+          base_salary?: number
+          business_id: string
+          created_at?: string
+          default_deductions?: number
+          effective_from?: string
+          employee_id: string
+          hra_allowance?: number
+          id?: string
+          ifsc_code?: string
+          notes?: string
+          other_allowances?: number
+          pay_basis?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          bank_account_masked?: string
+          bank_name?: string
+          base_salary?: number
+          business_id?: string
+          created_at?: string
+          default_deductions?: number
+          effective_from?: string
+          employee_id?: string
+          hra_allowance?: number
+          id?: string
+          ifsc_code?: string
+          notes?: string
+          other_allowances?: number
+          pay_basis?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_compensation_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_compensation_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: true
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_compensation_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_shifts: {
+        Row: {
+          business_id: string
+          created_at: string
+          created_by: string | null
+          employee_id: string
+          end_time: string
+          id: string
+          location_id: string | null
+          notes: string
+          shift_date: string
+          shift_name: string
+          start_time: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          employee_id: string
+          end_time?: string
+          id?: string
+          location_id?: string | null
+          notes?: string
+          shift_date: string
+          shift_name?: string
+          start_time?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          employee_id?: string
+          end_time?: string
+          id?: string
+          location_id?: string | null
+          notes?: string
+          shift_date?: string
+          shift_name?: string
+          start_time?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_shifts_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_shifts_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_shifts_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_shifts_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_tasks: {
+        Row: {
+          assigned_by: string | null
+          business_id: string
+          completed_at: string | null
+          created_at: string
+          description: string
+          due_date: string | null
+          employee_id: string
+          id: string
+          priority: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_by?: string | null
+          business_id: string
+          completed_at?: string | null
+          created_at?: string
+          description?: string
+          due_date?: string | null
+          employee_id: string
+          id?: string
+          priority?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_by?: string | null
+          business_id?: string
+          completed_at?: string | null
+          created_at?: string
+          description?: string
+          due_date?: string | null
+          employee_id?: string
+          id?: string
+          priority?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_tasks_assigned_by_fkey"
+            columns: ["assigned_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_tasks_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_tasks_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employees: {
+        Row: {
+          business_id: string
+          created_at: string
+          default_location_id: string | null
+          email: string
+          emergency_contact: string
+          employee_code: string
+          employment_status: string
+          employment_type: string
+          full_name: string
+          id: string
+          joining_date: string
+          notes: string
+          phone: string
+          profile_id: string | null
+          role_title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          default_location_id?: string | null
+          email?: string
+          emergency_contact?: string
+          employee_code: string
+          employment_status?: string
+          employment_type?: string
+          full_name: string
+          id?: string
+          joining_date?: string
+          notes?: string
+          phone?: string
+          profile_id?: string | null
+          role_title?: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          default_location_id?: string | null
+          email?: string
+          emergency_contact?: string
+          employee_code?: string
+          employment_status?: string
+          employment_type?: string
+          full_name?: string
+          id?: string
+          joining_date?: string
+          notes?: string
+          phone?: string
+          profile_id?: string | null
+          role_title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employees_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_default_location_id_fkey"
+            columns: ["default_location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_expenses: {
+        Row: {
+          amount: number
+          business_id: string
+          created_at: string
+          created_by: string | null
+          description: string
+          event_id: string
+          expense_date: string
+          expense_type: string
+          id: string
+          payment_method: string
+          updated_at: string
+          vendor_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          event_id: string
+          expense_date?: string
+          expense_type?: string
+          id?: string
+          payment_method?: string
+          updated_at?: string
+          vendor_name?: string
+        }
+        Update: {
+          amount?: number
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          event_id?: string
+          expense_date?: string
+          expense_type?: string
+          id?: string
+          payment_method?: string
+          updated_at?: string
+          vendor_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_expenses_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_expenses_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_expenses_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_sales: {
+        Row: {
+          business_id: string
+          created_at: string
+          event_id: string
+          id: string
+          idempotency_key: string | null
+          inventory_item_id: string | null
+          item_label: string
+          notes: string
+          payment_method: string
+          product_id: string | null
+          quantity: number
+          recorded_by: string | null
+          reference_number: string
+          sale_date: string
+          total_amount: number
+          unit_price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          event_id: string
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id?: string | null
+          item_label: string
+          notes?: string
+          payment_method?: string
+          product_id?: string | null
+          quantity: number
+          recorded_by?: string | null
+          reference_number?: string
+          sale_date?: string
+          total_amount?: number
+          unit_price?: number
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          event_id?: string
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id?: string | null
+          item_label?: string
+          notes?: string
+          payment_method?: string
+          product_id?: string | null
+          quantity?: number
+          recorded_by?: string | null
+          reference_number?: string
+          sale_date?: string
+          total_amount?: number
+          unit_price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_sales_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_sales_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_sales_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_sales_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_sales_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_settlements: {
+        Row: {
+          actual_cash_counted: number
+          actual_upi_received: number
+          business_id: string
+          cash_sales: number
+          created_at: string
+          event_id: string
+          gross_profit: number
+          id: string
+          net_profit: number
+          notes: string
+          other_sales: number
+          payment_variance: number
+          settled_at: string
+          settled_by: string | null
+          total_cogs: number
+          total_expenses: number
+          total_returned_qty: number
+          total_revenue: number
+          total_sold_qty: number
+          total_transferred_qty: number
+          total_wasted_qty: number
+          upi_sales: number
+          wastage_loss: number
+          wastage_percent: number
+        }
+        ComputedFields: never
+        Insert: {
+          actual_cash_counted?: number
+          actual_upi_received?: number
+          business_id: string
+          cash_sales?: number
+          created_at?: string
+          event_id: string
+          gross_profit?: number
+          id?: string
+          net_profit?: number
+          notes?: string
+          other_sales?: number
+          payment_variance?: number
+          settled_at?: string
+          settled_by?: string | null
+          total_cogs?: number
+          total_expenses?: number
+          total_returned_qty?: number
+          total_revenue?: number
+          total_sold_qty?: number
+          total_transferred_qty?: number
+          total_wasted_qty?: number
+          upi_sales?: number
+          wastage_loss?: number
+          wastage_percent?: number
+        }
+        Update: {
+          actual_cash_counted?: number
+          actual_upi_received?: number
+          business_id?: string
+          cash_sales?: number
+          created_at?: string
+          event_id?: string
+          gross_profit?: number
+          id?: string
+          net_profit?: number
+          notes?: string
+          other_sales?: number
+          payment_variance?: number
+          settled_at?: string
+          settled_by?: string | null
+          total_cogs?: number
+          total_expenses?: number
+          total_returned_qty?: number
+          total_revenue?: number
+          total_sold_qty?: number
+          total_transferred_qty?: number
+          total_wasted_qty?: number
+          upi_sales?: number
+          wastage_loss?: number
+          wastage_percent?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_settlements_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_settlements_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_settlements_settled_by_fkey"
+            columns: ["settled_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_stock_transfers: {
+        Row: {
+          business_id: string
+          closing_qty: number | null
+          created_at: string
+          event_id: string
+          id: string
+          idempotency_key: string | null
+          inventory_item_id: string
+          return_movement_id: string | null
+          returned_qty: number
+          selling_price_snapshot: number
+          sold_qty: number
+          transfer_movement_id: string | null
+          transferred_by: string | null
+          transferred_qty: number
+          unit_cost_snapshot: number
+          unit_id: string
+          updated_at: string
+          wasted_qty: number
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          closing_qty?: never
+          created_at?: string
+          event_id: string
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id: string
+          return_movement_id?: string | null
+          returned_qty?: number
+          selling_price_snapshot?: number
+          sold_qty?: number
+          transfer_movement_id?: string | null
+          transferred_by?: string | null
+          transferred_qty: number
+          unit_cost_snapshot?: number
+          unit_id: string
+          updated_at?: string
+          wasted_qty?: number
+        }
+        Update: {
+          business_id?: string
+          closing_qty?: never
+          created_at?: string
+          event_id?: string
+          id?: string
+          idempotency_key?: string | null
+          inventory_item_id?: string
+          return_movement_id?: string | null
+          returned_qty?: number
+          selling_price_snapshot?: number
+          sold_qty?: number
+          transfer_movement_id?: string | null
+          transferred_by?: string | null
+          transferred_qty?: number
+          unit_cost_snapshot?: number
+          unit_id?: string
+          updated_at?: string
+          wasted_qty?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_stock_transfers_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_stock_transfers_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_stock_transfers_inventory_item_id_fkey"
+            columns: ["inventory_item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_stock_transfers_return_movement_id_fkey"
+            columns: ["return_movement_id"]
+            isOneToOne: false
+            referencedRelation: "stock_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_stock_transfers_transfer_movement_id_fkey"
+            columns: ["transfer_movement_id"]
+            isOneToOne: false
+            referencedRelation: "stock_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_stock_transfers_transferred_by_fkey"
+            columns: ["transferred_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_stock_transfers_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          budget_amount: number
+          business_id: string
+          created_at: string
+          created_by: string | null
+          end_date: string
+          event_code: string
+          id: string
+          location_id: string
+          name: string
+          notes: string
+          stall_number: string
+          start_date: string
+          status: string
+          updated_at: string
+          venue: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget_amount?: number
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          end_date?: string
+          event_code: string
+          id?: string
+          location_id: string
+          name: string
+          notes?: string
+          stall_number?: string
+          start_date?: string
+          status?: string
+          updated_at?: string
+          venue?: string
+        }
+        Update: {
+          budget_amount?: number
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          end_date?: string
+          event_code?: string
+          id?: string
+          location_id?: string
+          name?: string
+          notes?: string
+          stall_number?: string
+          start_date?: string
+          status?: string
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
             referencedColumns: ["id"]
           },
         ]
@@ -4785,6 +5897,105 @@ export type Database = {
           },
         ]
       }
+      salary_records: {
+        Row: {
+          advances_deducted: number
+          business_id: string
+          created_at: string
+          created_by: string | null
+          days_worked: number
+          employee_id: string
+          gross_salary: number
+          id: string
+          journal_entry_id: string | null
+          net_payable: number | null
+          notes: string
+          other_deductions: number
+          overtime_bonus: number
+          payment_date: string | null
+          payment_method: string
+          payment_status: string
+          period_month: number
+          period_year: number
+          reference_number: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          advances_deducted?: number
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          days_worked?: number
+          employee_id: string
+          gross_salary?: number
+          id?: string
+          journal_entry_id?: string | null
+          net_payable?: never
+          notes?: string
+          other_deductions?: number
+          overtime_bonus?: number
+          payment_date?: string | null
+          payment_method?: string
+          payment_status?: string
+          period_month: number
+          period_year: number
+          reference_number?: string
+          updated_at?: string
+        }
+        Update: {
+          advances_deducted?: number
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          days_worked?: number
+          employee_id?: string
+          gross_salary?: number
+          id?: string
+          journal_entry_id?: string | null
+          net_payable?: never
+          notes?: string
+          other_deductions?: number
+          overtime_bonus?: number
+          payment_date?: string | null
+          payment_method?: string
+          payment_status?: string
+          period_month?: number
+          period_year?: number
+          reference_number?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "salary_records_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "salary_records_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "salary_records_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "salary_records_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       stock_count_items: {
         Row: {
           adjusted: boolean
@@ -5863,6 +7074,7 @@ export type Database = {
         Args: { p_invoice_type?: string; p_order_id: string }
         Returns: Json
       }
+      rpc_post_asset_depreciation: { Args: { p_payload: Json }; Returns: Json }
       rpc_post_journal_entry: { Args: { p_payload: Json }; Returns: Json }
       rpc_post_stock_movement: { Args: { p_payload: Json }; Returns: Json }
       rpc_process_order_refund: { Args: { p_payload: Json }; Returns: Json }
@@ -5873,6 +7085,8 @@ export type Database = {
       rpc_record_supplier_payment: { Args: { p_payload: Json }; Returns: Json }
       rpc_record_wastage: { Args: { p_payload: Json }; Returns: Json }
       rpc_reverse_journal_entry: { Args: { p_payload: Json }; Returns: Json }
+      rpc_settle_event: { Args: { p_payload: Json }; Returns: Json }
+      rpc_transfer_event_stock: { Args: { p_payload: Json }; Returns: Json }
       rpc_update_order_status: {
         Args: { p_order_id: string; p_reason?: string; p_to_status: string }
         Returns: Json
