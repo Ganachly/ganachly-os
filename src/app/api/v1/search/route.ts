@@ -59,7 +59,9 @@ export async function GET(request: Request) {
       ctx.permissions.includes("finance.view") ||
       ctx.permissions.includes("events.view") ||
       ctx.permissions.includes("employees.view") ||
-      ctx.permissions.includes("assets.view");
+      ctx.permissions.includes("assets.view") ||
+      ctx.permissions.includes("marketing.view") ||
+      ctx.permissions.includes("documents.view");
 
     if (q.length >= 2 && canSearchRecords) {
       try {
@@ -319,6 +321,74 @@ export async function GET(request: Request) {
                   href: `/assets/${ast.id}`,
                   module: "Assets",
                   phase: 6,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("marketing.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("campaigns")
+                .select("id, campaign_code, name, status")
+                .eq("business_id", ctx.businessId)
+                .or(`name.ilike.%${q}%,campaign_code.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const c of data ?? []) {
+                recordResults.push({
+                  id: `campaign:${c.id}`,
+                  title: c.name,
+                  description: `Campaign · ${c.campaign_code} (${c.status})`,
+                  href: `/marketing/campaigns`,
+                  module: "Marketing",
+                  phase: 7,
+                });
+              }
+            }),
+            Promise.resolve(
+              supabase
+                .from("coupons")
+                .select("id, code, discount_type, discount_value")
+                .eq("business_id", ctx.businessId)
+                .ilike("code", `%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const cp of data ?? []) {
+                recordResults.push({
+                  id: `coupon:${cp.id}`,
+                  title: cp.code,
+                  description: `Coupon · ${cp.discount_type} ${cp.discount_value}`,
+                  href: `/marketing/coupons`,
+                  module: "Marketing",
+                  phase: 7,
+                });
+              }
+            })
+          );
+        }
+
+        if (ctx.permissions.includes("documents.view")) {
+          queries.push(
+            Promise.resolve(
+              supabase
+                .from("documents")
+                .select("id, title, document_category")
+                .eq("business_id", ctx.businessId)
+                .is("archived_at", null)
+                .or(`title.ilike.%${q}%,file_name.ilike.%${q}%`)
+                .limit(3)
+            ).then(({ data }) => {
+              for (const d of data ?? []) {
+                recordResults.push({
+                  id: `document:${d.id}`,
+                  title: d.title,
+                  description: `Document · ${d.document_category.replace(/_/g, " ")}`,
+                  href: `/documents`,
+                  module: "Documents",
+                  phase: 7,
                 });
               }
             })

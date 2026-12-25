@@ -64,7 +64,13 @@ export const updateSecurityPolicySchema = z.object({
   requireMfaForAdmins: z.boolean(),
 });
 
+export const toggleFeatureFlagSchema = z.object({
+  flagKey: z.string().trim().min(2).max(60),
+  isEnabled: z.boolean(),
+});
+
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type UpdateBusinessSettingsInput = z.infer<typeof updateBusinessSettingsSchema>;
 export type UpdateSecurityPolicyInput = z.infer<typeof updateSecurityPolicySchema>;
 export type CreateRoleInput = z.infer<typeof createRoleSchema>;
+export type ToggleFeatureFlagInput = z.infer<typeof toggleFeatureFlagSchema>;

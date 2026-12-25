@@ -1,8 +1,15 @@
 import { MODULE_CONTRACTS, type ModuleContract } from "@/config/modules-meta";
 
-/**
- * Public entrypoint for the "AI Assistant" module.
- * Other modules MUST import strictly from "@/modules/ai-assistant".
- */
+export { buildAuthorizedBusinessContext } from "./context-builder";
+export { callGeminiReadOnlyAssistant } from "./gemini";
+export { listRecentAiQueries } from "./repository";
+export { aiQuerySchema, type AiQueryInput } from "./schemas";
+export { AiAssistantClient } from "./components/AiAssistantClient";
+export type {
+  AuthorizedBusinessContext,
+  AiQueryLogRow,
+  AiQueryResponse,
+} from "./types";
+
 export const moduleContract: ModuleContract = MODULE_CONTRACTS["ai-assistant"]!;
 export type { ModuleContract };

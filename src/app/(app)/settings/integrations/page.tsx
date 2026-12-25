@@ -13,9 +13,11 @@ import { NAV_ITEMS } from "@/config/navigation";
 import { requirePageAuth, userHasPermission } from "@/lib/auth/session";
 import {
   getAdminKeyStatus,
+  getServerEnv,
   isGeminiConfigured,
   isSupabaseConfigured,
 } from "@/lib/env";
+import { FeatureFlagsManager, listFeatureFlags } from "@/modules/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +30,9 @@ export default async function SettingsIntegrationsPage() {
   const supabaseReady = isSupabaseConfigured();
   const adminKeyStatus = getAdminKeyStatus();
   const geminiReady = isGeminiConfigured();
+  const serverEnv = getServerEnv();
+  const flags = await listFeatureFlags(ctx.businessId);
+  const canManage = userHasPermission(ctx, "settings.manage");
   const navTabs = NAV_ITEMS.find((i) => i.id === "settings")?.children ?? [];
 
   const items = [
@@ -38,7 +43,7 @@ export default async function SettingsIntegrationsPage() {
       badge: supabaseReady ? "Connected" : "Missing",
       variant: supabaseReady ? ("success" as const) : ("destructive" as const),
       description:
-        "Primary database, Auth, RLS, and Storage in ap-south-1 (Mumbai). Configured via NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
+        "Primary database, Auth, RLS, and private Storage (ganachly-private-docs) in ap-south-1 (Mumbai). Configured via NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     },
     {
       title: "Server Admin Key (Service Role)",
@@ -56,27 +61,28 @@ export default async function SettingsIntegrationsPage() {
           : ("warning" as const),
       description:
         adminKeyStatus === "invalid_publishable_key"
-          ? "SUPABASE_SERVICE_ROLE_KEY in .env.local currently holds a publishable key (sb_publishable_...). Replace it with your Supabase Secret key (sb_secret_...) or legacy service_role JWT from Project Settings → API Keys."
+          ? "SUPABASE_SERVICE_ROLE_KEY in .env.local currently holds a publishable key (sb_publishable_...). Replace it with your Supabase Secret key (sb_secret_...) or legacy service_role JWT."
           : adminKeyStatus === "missing"
-          ? "Add SUPABASE_SERVICE_ROLE_KEY (sb_secret_...) to .env.local for Owner-only direct staff account creation."
+          ? "Add SUPABASE_SERVICE_ROLE_KEY (sb_secret_...) to .env.local for Owner-only user creation and private storage signed URLs."
           : "Valid server-only key detected. Never exposed to browser bundles.",
     },
     {
       title: "Google Gemini AI Assistant",
       icon: Sparkles,
       ok: geminiReady,
-      badge: geminiReady ? "Configured" : "Phase 7",
+      badge: geminiReady ? `Ready (${serverEnv.GEMINI_MODEL})` : "Key Not Set",
       variant: geminiReady ? ("success" as const) : ("secondary" as const),
-      description:
-        "Powers the read-only /ai-assistant module. When GEMINI_API_KEY is unset, all other ERP modules operate normally.",
+      description: geminiReady
+        ? `Server-only GEMINI_API_KEY configured using model ${serverEnv.GEMINI_MODEL}. Read-only queries strictly respect user RBAC permissions.`
+        : `Add server-only GEMINI_API_KEY (never NEXT_PUBLIC_) and optional GEMINI_MODEL=${serverEnv.GEMINI_MODEL} to .env.local (or Vercel env vars). All other ERP modules keep working without it.`,
     },
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Integrations"
-        description="Inspect live server-side integration status. Secret values are never displayed."
+        title="Integrations & Feature Flags"
+        description="Inspect live server-side integration status and control module feature flags. Secret values are never displayed."
         tabs={navTabs}
         activeHref="/settings/integrations"
       />
@@ -110,6 +116,8 @@ export default async function SettingsIntegrationsPage() {
           );
         })}
       </div>
+
+      <FeatureFlagsManager flags={flags} canManage={canManage} />
     </div>
   );
 }

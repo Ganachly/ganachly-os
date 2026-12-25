@@ -59,3 +59,11 @@ export interface BusinessSettingsData {
   sessionTimeoutMinutes: number;
   requireMfaForAdmins: boolean;
 }
+
+export interface FeatureFlagRow {
+  id: string;
+  flagKey: string;
+  isEnabled: boolean;
+  description: string;
+  updatedAt: string;
+}

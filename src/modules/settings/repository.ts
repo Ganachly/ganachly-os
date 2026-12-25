@@ -2,11 +2,12 @@ import "server-only";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type {
   BusinessSettingsData,
+  FeatureFlagRow,
   InvitationRow,
   PermissionCatalogRow,
   RoleSummaryRow,
   StaffMemberRow,
-} from "@/modules/settings/types";
+} from "./types";
 
 export async function listStaffAndInvitations(businessId: string): Promise<{
   staff: StaffMemberRow[];
@@ -222,4 +223,23 @@ export async function getSettingsOverviewCounts(businessId: string): Promise<{
     enabledFlags: flags.filter((f) => f.is_enabled).length,
     totalFlags: flags.length,
   };
+}
+
+export async function listFeatureFlags(
+  businessId: string
+): Promise<FeatureFlagRow[]> {
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase
+    .from("feature_flags")
+    .select("id, flag_key, is_enabled, description, updated_at")
+    .eq("business_id", businessId)
+    .order("flag_key", { ascending: true });
+
+  return (data ?? []).map((f) => ({
+    id: f.id,
+    flagKey: f.flag_key,
+    isEnabled: f.is_enabled,
+    description: f.description,
+    updatedAt: f.updated_at,
+  }));
 }

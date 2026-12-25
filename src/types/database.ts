@@ -78,6 +78,61 @@ export type Database = {
           },
         ]
       }
+      ai_query_logs: {
+        Row: {
+          business_id: string
+          created_at: string
+          data_domains: string[]
+          date_range_label: string
+          id: string
+          latency_ms: number
+          model_used: string
+          prompt: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          data_domains?: string[]
+          date_range_label?: string
+          id?: string
+          latency_ms?: number
+          model_used: string
+          prompt: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          data_domains?: string[]
+          date_range_label?: string
+          id?: string
+          latency_ms?: number
+          model_used?: string
+          prompt?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_query_logs_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_query_logs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       asset_depreciation_entries: {
         Row: {
           asset_id: string
@@ -722,6 +777,251 @@ export type Database = {
         }
         Relationships: []
       }
+      campaigns: {
+        Row: {
+          actual_spend: number
+          budget_amount: number
+          business_id: string
+          campaign_code: string
+          campaign_type: string
+          channel: string
+          created_at: string
+          created_by: string | null
+          delivery_confirmed: boolean
+          end_date: string
+          id: string
+          name: string
+          notes: string
+          start_date: string
+          status: string
+          target_segment: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_spend?: number
+          budget_amount?: number
+          business_id: string
+          campaign_code: string
+          campaign_type?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          delivery_confirmed?: boolean
+          end_date?: string
+          id?: string
+          name: string
+          notes?: string
+          start_date?: string
+          status?: string
+          target_segment?: string
+          updated_at?: string
+        }
+        Update: {
+          actual_spend?: number
+          budget_amount?: number
+          business_id?: string
+          campaign_code?: string
+          campaign_type?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          delivery_confirmed?: boolean
+          end_date?: string
+          id?: string
+          name?: string
+          notes?: string
+          start_date?: string
+          status?: string
+          target_segment?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaigns_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaigns_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupon_redemptions: {
+        Row: {
+          business_id: string
+          campaign_id: string | null
+          coupon_id: string
+          customer_id: string | null
+          discount_applied: number
+          id: string
+          order_amount: number
+          order_id: string | null
+          redeemed_at: string
+          redeemed_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          campaign_id?: string | null
+          coupon_id: string
+          customer_id?: string | null
+          discount_applied: number
+          id?: string
+          order_amount?: number
+          order_id?: string | null
+          redeemed_at?: string
+          redeemed_by?: string | null
+        }
+        Update: {
+          business_id?: string
+          campaign_id?: string | null
+          coupon_id?: string
+          customer_id?: string | null
+          discount_applied?: number
+          id?: string
+          order_amount?: number
+          order_id?: string | null
+          redeemed_at?: string
+          redeemed_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_redemptions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_redeemed_by_fkey"
+            columns: ["redeemed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          business_id: string
+          campaign_id: string | null
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_discount_amount: number | null
+          min_order_amount: number
+          per_customer_limit: number
+          times_used: number
+          updated_at: string
+          usage_limit: number | null
+          valid_from: string | null
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          campaign_id?: string | null
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          discount_type?: string
+          discount_value: number
+          id?: string
+          is_active?: boolean
+          max_discount_amount?: number | null
+          min_order_amount?: number
+          per_customer_limit?: number
+          times_used?: number
+          updated_at?: string
+          usage_limit?: number | null
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          business_id?: string
+          campaign_id?: string | null
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_discount_amount?: number | null
+          min_order_amount?: number
+          per_customer_limit?: number
+          times_used?: number
+          updated_at?: string
+          usage_limit?: number | null
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupons_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupons_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupons_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_addresses: {
         Row: {
           address_line1: string
@@ -993,6 +1293,49 @@ export type Database = {
           },
         ]
       }
+      dashboard_preferences: {
+        Row: {
+          business_id: string
+          default_range: string
+          hidden_widgets: string[]
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          default_range?: string
+          hidden_widgets?: string[]
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_id?: string
+          default_range?: string
+          hidden_widgets?: string[]
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dashboard_preferences_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dashboard_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       document_sequences: {
         Row: {
           business_id: string
@@ -1019,6 +1362,95 @@ export type Database = {
             columns: ["business_id"]
             isOneToOne: false
             referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      documents: {
+        Row: {
+          archived_at: string | null
+          archived_by: string | null
+          business_id: string
+          created_at: string
+          description: string
+          document_category: string
+          entity_id: string | null
+          entity_type: string | null
+          expiry_date: string | null
+          file_name: string
+          file_size_bytes: number
+          id: string
+          is_restricted: boolean
+          mime_type: string
+          storage_bucket: string
+          storage_path: string
+          title: string
+          updated_at: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
+          business_id: string
+          created_at?: string
+          description?: string
+          document_category?: string
+          entity_id?: string | null
+          entity_type?: string | null
+          expiry_date?: string | null
+          file_name: string
+          file_size_bytes: number
+          id?: string
+          is_restricted?: boolean
+          mime_type: string
+          storage_bucket?: string
+          storage_path: string
+          title: string
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          archived_by?: string | null
+          business_id?: string
+          created_at?: string
+          description?: string
+          document_category?: string
+          entity_id?: string | null
+          entity_type?: string | null
+          expiry_date?: string | null
+          file_name?: string
+          file_size_bytes?: number
+          id?: string
+          is_restricted?: boolean
+          mime_type?: string
+          storage_bucket?: string
+          storage_path?: string
+          title?: string
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documents_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documents_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -3262,6 +3694,119 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notification_preferences: {
+        Row: {
+          business_id: string
+          category: string
+          id: string
+          in_app_enabled: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          category: string
+          id?: string
+          in_app_enabled?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_id?: string
+          category?: string
+          id?: string
+          in_app_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          action_href: string
+          business_id: string
+          category: string
+          created_at: string
+          dedup_key: string | null
+          entity_id: string | null
+          entity_type: string | null
+          id: string
+          is_read: boolean
+          message: string
+          read_at: string | null
+          recipient_user_id: string | null
+          required_permission: string
+          severity: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          action_href?: string
+          business_id: string
+          category?: string
+          created_at?: string
+          dedup_key?: string | null
+          entity_id?: string | null
+          entity_type?: string | null
+          id?: string
+          is_read?: boolean
+          message: string
+          read_at?: string | null
+          recipient_user_id?: string | null
+          required_permission?: string
+          severity?: string
+          title: string
+        }
+        Update: {
+          action_href?: string
+          business_id?: string
+          category?: string
+          created_at?: string
+          dedup_key?: string | null
+          entity_id?: string | null
+          entity_type?: string | null
+          id?: string
+          is_read?: boolean
+          message?: string
+          read_at?: string | null
+          recipient_user_id?: string | null
+          required_permission?: string
+          severity?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_recipient_user_id_fkey"
+            columns: ["recipient_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -7084,6 +7629,7 @@ export type Database = {
       rpc_record_supplier_invoice: { Args: { p_payload: Json }; Returns: Json }
       rpc_record_supplier_payment: { Args: { p_payload: Json }; Returns: Json }
       rpc_record_wastage: { Args: { p_payload: Json }; Returns: Json }
+      rpc_redeem_coupon: { Args: { p_payload: Json }; Returns: Json }
       rpc_reverse_journal_entry: { Args: { p_payload: Json }; Returns: Json }
       rpc_settle_event: { Args: { p_payload: Json }; Returns: Json }
       rpc_transfer_event_stock: { Args: { p_payload: Json }; Returns: Json }

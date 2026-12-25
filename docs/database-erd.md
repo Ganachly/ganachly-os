@@ -46,6 +46,13 @@ Schema migrations are applied phase by phase. **Phase 2 (13 tables) is applied &
 - Assets & Equipment (3): `assets` (generated `current_book_value`), `asset_maintenance`, `asset_depreciation_entries` (append-only immutable via trigger, unique per asset/month)
 - Atomic `SECURITY INVOKER` RPCs: `rpc_transfer_event_stock`, `rpc_settle_event`, `rpc_post_asset_depreciation`
 
+## Applied & RLS-Verified Tables (Phase 7 — Intelligence & Administration)
+- Marketing & Promotions (3): `campaigns` (`delivery_confirmed` default `false`), `coupons`, `coupon_redemptions` (append-only immutable via trigger)
+- Private Documents (1): `documents` (restricted `employee` docs gated by `employees.payroll_view`; private Storage bucket `ganachly-private-docs` with zero direct client policies, served via 120s signed URLs from server Route Handlers)
+- Notifications & Preferences (2): `notifications` (permission-filtered + partial unique `dedup_key`), `notification_preferences` (user-scoped)
+- Dashboard & AI (2): `dashboard_preferences` (user-scoped `hidden_widgets` & `default_range`), `ai_query_logs` (append-only immutable via trigger)
+- Atomic `SECURITY INVOKER` RPC: `rpc_redeem_coupon`
+
 ```mermaid
 erDiagram
     businesses ||--o{ locations : has

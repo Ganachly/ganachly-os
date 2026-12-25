@@ -8,12 +8,14 @@ import { recordAuditLog } from "@/lib/audit";
 import { toSafeClientError, type ActionResult } from "@/lib/errors";
 import {
   createRoleSchema,
+  toggleFeatureFlagSchema,
   updateBusinessSettingsSchema,
   updateRolePermissionsSchema,
   updateSecurityPolicySchema,
   updateUserRolesSchema,
   updateUserStatusSchema,
   type CreateRoleInput,
+  type ToggleFeatureFlagInput,
   type UpdateBusinessSettingsInput,
   type UpdateSecurityPolicyInput,
 } from "./schemas";
@@ -434,6 +436,55 @@ export async function updateSecurityPolicyAction(
 
     revalidatePath("/settings/security");
     return { ok: true, data: { updated: true } };
+  } catch (err) {
+    return { ok: false, error: toSafeClientError(err) };
+  }
+}
+
+export async function toggleFeatureFlagAction(
+  input: ToggleFeatureFlagInput
+): Promise<ActionResult<{ flagKey: string; isEnabled: boolean }>> {
+  try {
+    const ctx = await requirePermission("settings.manage");
+    const parsed = toggleFeatureFlagSchema.safeParse(input);
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: { code: "VALIDATION_ERROR", message: "Invalid feature flag update." },
+      };
+    }
+
+    const supabase = await createServerSupabaseClient();
+    const { error } = await supabase
+      .from("feature_flags")
+      .update({
+        is_enabled: parsed.data.isEnabled,
+        updated_by: ctx.userId,
+      })
+      .eq("business_id", ctx.businessId)
+      .eq("flag_key", parsed.data.flagKey);
+
+    if (error) {
+      return { ok: false, error: { code: "DATABASE_ERROR", message: error.message } };
+    }
+
+    await recordAuditLog({
+      businessId: ctx.businessId,
+      actorUserId: ctx.userId,
+      actorEmail: ctx.email,
+      module: "settings",
+      action: "feature_flag_toggled",
+      entityType: "feature_flag",
+      severity: "critical",
+      afterData: {
+        flag_key: parsed.data.flagKey,
+        is_enabled: parsed.data.isEnabled,
+      },
+    });
+
+    revalidatePath("/settings");
+    revalidatePath("/settings/integrations");
+    return { ok: true, data: parsed.data };
   } catch (err) {
     return { ok: false, error: toSafeClientError(err) };
   }
